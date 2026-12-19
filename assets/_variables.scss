@@ -1,3 +1,14 @@
 /* You can override SASS variables here. */
 
 // @import "plugins/dark";
+
+$container-max-width: 92rem;
+$menu-width: 16.5rem;
+$toc-width: 15.5rem;
+$mobile-breakpoint: 68rem;
+$border-radius: 8px;
+$body-font-weight: 400;
+
+$font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-display: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+$font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;

@@ -31,9 +31,22 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: $font-body;
 }
 
-code {
-  font-family: 'Roboto Mono', monospace;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.book-brand {
+  font-family: $font-display;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: $font-mono;
 }

@@ -1,5 +1,24 @@
 <h2 class="book-brand">
   <a class="flex align-center" href="{{ cond (not .Site.Home.File) (index hugo.Sites 0).Home.RelPermalink .Site.Home.RelPermalink }}">
+    <svg class="book-brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="brandPlate" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-plate-a" offset="0"/>
+          <stop class="brand-stop-plate-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandBorder" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-border-a" offset="0"/>
+          <stop class="brand-stop-border-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandInk" x1="11" y1="26" x2="29" y2="13" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-ink-a" offset="0"/>
+          <stop class="brand-stop-ink-b" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
+      <path d="M12.5 14.5h15M12.5 20h11.5M12.5 25.5h7" fill="none" stroke="url(#brandInk)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="brand-dot" cx="27.2" cy="25.5" r="1.9"/>
+    </svg>
     {{- with .Site.Params.BookLogo -}}
     <img src="{{ . | relURL }}" alt="Logo" />
     {{- end -}}

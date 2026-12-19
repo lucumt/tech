@@ -30,37 +30,239 @@ $hint-colors: (
 
 // Themes
 @mixin theme-light {
-  --gray-100: #f8f9fa;
-  --gray-200: #e9ecef;
-  --gray-500: #adb5bd;
+  // Legacy Book variables
+  --gray-100: #f2f7fc;
+  --gray-200: rgba(21, 42, 74, 0.12);
+  --gray-500: #8ea0b8;
 
-  --color-link: #0055bb;
-  --color-visited-link: #8440f1;
+  --color-link: #067a92;
+  --color-visited-link: #0b7a5d;
 
-  --body-background: white;
-  --body-font-color: black;
+  --body-background: #f4f8fd;
+  --body-font-color: #0f1b33;
 
   --icon-filter: none;
 
-  --hint-color-info: #6bf;
-  --hint-color-warning: #fd6;
-  --hint-color-danger: #f66;
+  --hint-color-info: #067a92;
+  --hint-color-warning: #b45309;
+  --hint-color-danger: #c92a43;
+
+  // Core palette (reference: digital.lucumt.info)
+  --bg: #f4f8fd;
+  --bg-deep: #edf3fa;
+  --surface: #ffffff;
+  --surface-soft: #f7fbff;
+  --foreground: #0f1b33;
+  --muted: #5d6f88;
+  --muted-strong: #42536b;
+  --primary: #067a92;
+  --primary-strong: #0b8199;
+  --primary-ink: #04232b;
+  --accent: #0b7a5d;
+  --warning: #b45309;
+  --danger: #c92a43;
+
+  --border: rgba(21, 42, 74, 0.11);
+  --border-strong: rgba(21, 42, 74, 0.18);
+  --divider: rgba(21, 42, 74, 0.1);
+  --hover-bg: rgba(8, 145, 178, 0.07);
+  --active-bg: rgba(8, 145, 178, 0.11);
+  --focus-ring: rgba(8, 145, 178, 0.18);
+
+  // Page canvas
+  --page-gradient: linear-gradient(180deg, #f7fbff 0%, #f4f8fd 38%, #f1f6fb 74%, #edf3fa 100%);
+  --page-glow-1: rgba(45, 218, 240, 0.11);
+  --page-glow-2: rgba(61, 230, 176, 0.075);
+  --page-glow-3: rgba(47, 112, 208, 0.06);
+  --grid-line: rgba(21, 42, 74, 0.085);
+
+  // Surfaces & chrome
+  --card-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(246, 250, 255, 0.86));
+  --shadow-card: 0 18px 48px -30px rgba(20, 53, 93, 0.3);
+  --shadow-hover: 0 26px 60px -28px rgba(8, 145, 178, 0.24);
+  --shadow-dropdown: 0 22px 55px -24px rgba(20, 53, 93, 0.32);
+  --image-shadow: 0 14px 32px -24px rgba(20, 53, 93, 0.38);
+  --header-bg: rgba(248, 251, 255, 0.82);
+  --header-border: rgba(21, 42, 74, 0.09);
+  --header-shadow: 0 10px 40px -32px rgba(20, 53, 93, 0.38);
+  --sidebar-bg: rgba(247, 251, 255, 0.68);
+  --drawer-bg: #ffffff;
+  --drawer-shadow: -25px 0 70px rgba(20, 53, 93, 0.18);
+  --overlay-bg: rgba(20, 42, 74, 0.32);
+
+  --input-bg: #ffffff;
+  --input-border: #ccd9e8;
+  --placeholder: #66768c;
+
+  // Code & content
+  --code-bg: #f7fbff;
+  --code-border: rgba(21, 42, 74, 0.1);
+  --code-shadow: 0 14px 34px -28px rgba(20, 53, 93, 0.35);
+  --code-text: #1f304d;
+  --code-highlight: rgba(45, 218, 240, 0.12);
+  --inline-code-bg: #e7f7fb;
+  --inline-code-text: #075466;
+  --inline-code-border: rgba(8, 145, 178, 0.16);
+  --table-head-bg: #f2f7fc;
+  --table-border: rgba(21, 42, 74, 0.12);
+  --table-hover: rgba(8, 145, 178, 0.045);
+  --quote-bg: rgba(8, 145, 178, 0.055);
+  --success-bg: rgba(11, 122, 93, 0.055);
+  --success-border: rgba(11, 122, 93, 0.22);
+  --footer-text: #5f7087;
+  --selection-bg: rgba(45, 218, 240, 0.28);
+
+  // Hints
+  --hint-info: #067a92;
+  --hint-info-bg: rgba(6, 122, 146, 0.07);
+  --hint-warning: #b45309;
+  --hint-warning-bg: rgba(180, 83, 9, 0.08);
+  --hint-danger: #c92a43;
+  --hint-danger-bg: rgba(201, 42, 67, 0.07);
+
+  // Brand mark
+  --logo-plate-from: #ffffff;
+  --logo-plate-to: #e6f6fc;
+  --logo-border-from: #0891b2;
+  --logo-border-to: #0e9f6e;
+  --logo-ink-from: #0891b2;
+  --logo-ink-to: #0e9f6e;
+  --logo-dot: #0e9f6e;
+
+  // Syntax highlighting
+  --syn-comment: #7b8da6;
+  --syn-keyword: #067a92;
+  --syn-string: #0b7a5d;
+  --syn-number: #b45309;
+  --syn-function: #1a5fa8;
+  --syn-type: #0b6f86;
+  --syn-builtin: #0b8199;
+  --syn-variable: #33465f;
+  --syn-operator: #5d6f88;
+  --syn-punctuation: #6b7c94;
+  --syn-deleted: #c92a43;
+  --syn-inserted: #0b7a5d;
+  --syn-error: #c92a43;
+  --syn-diff-header: #067a92;
+  --syn-deleted-bg: rgba(201, 42, 67, 0.08);
+  --syn-inserted-bg: rgba(11, 122, 93, 0.08);
 }
 
 @mixin theme-dark {
-  --gray-100: rgba(255, 255, 255, 0.1);
-  --gray-200: rgba(255, 255, 255, 0.2);
-  --gray-500: rgba(255, 255, 255, 0.5);
+  // Legacy Book variables
+  --gray-100: #0d1431;
+  --gray-200: rgba(92, 114, 177, 0.3);
+  --gray-500: #98a5c4;
 
-  --color-link: #84b2ff;
-  --color-visited-link: #b88dff;
+  --color-link: #2ddaf0;
+  --color-visited-link: #3de6b0;
 
-  --body-background: #343a40;
-  --body-font-color: #e9ecef;
+  --body-background: #080b21;
+  --body-font-color: #f2f6ff;
 
   --icon-filter: brightness(0) invert(1);
 
-  --hint-color-info: #6bf;
-  --hint-color-warning: #fd6;
-  --hint-color-danger: #f66;
+  --hint-color-info: #2ddaf0;
+  --hint-color-warning: #f5b94b;
+  --hint-color-danger: #ff7f96;
+
+  // Core palette (reference: digital.lucumt.info dark theme)
+  --bg: #080b21;
+  --bg-deep: #07091c;
+  --surface: #101737;
+  --surface-soft: #0d1431;
+  --foreground: #f2f6ff;
+  --muted: #98a5c4;
+  --muted-strong: #b7c2db;
+  --primary: #2ddaf0;
+  --primary-strong: #35e5f4;
+  --primary-ink: #051923;
+  --accent: #3de6b0;
+  --warning: #f5b94b;
+  --danger: #ff7f96;
+
+  --border: rgba(92, 114, 177, 0.3);
+  --border-strong: rgba(102, 128, 198, 0.44);
+  --divider: rgba(92, 114, 177, 0.22);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: rgba(45, 218, 240, 0.12);
+  --focus-ring: rgba(45, 218, 240, 0.22);
+
+  // Page canvas
+  --page-gradient: linear-gradient(180deg, #0b1230 0%, #0a1029 38%, #080b21 74%, #07091c 100%);
+  --page-glow-1: rgba(45, 218, 240, 0.13);
+  --page-glow-2: rgba(61, 230, 176, 0.075);
+  --page-glow-3: rgba(47, 72, 168, 0.1);
+  --grid-line: rgba(92, 114, 177, 0.2);
+
+  // Surfaces & chrome
+  --card-gradient: linear-gradient(155deg, rgba(24, 34, 79, 0.86), rgba(13, 19, 46, 0.76));
+  --shadow-card: 0 18px 55px -28px rgba(0, 3, 16, 0.9);
+  --shadow-hover: 0 26px 65px -28px rgba(45, 218, 240, 0.28);
+  --shadow-dropdown: 0 24px 60px -20px rgba(0, 3, 16, 0.85);
+  --image-shadow: 0 14px 32px -24px rgba(0, 3, 16, 0.75);
+  --header-bg: rgba(8, 11, 33, 0.74);
+  --header-border: rgba(92, 114, 177, 0.22);
+  --header-shadow: 0 10px 40px -30px rgba(0, 0, 0, 0.9);
+  --sidebar-bg: rgba(8, 11, 33, 0.62);
+  --drawer-bg: #0d1431;
+  --drawer-shadow: -25px 0 70px rgba(0, 0, 0, 0.45);
+  --overlay-bg: rgba(2, 5, 18, 0.66);
+
+  --input-bg: rgba(7, 12, 34, 0.58);
+  --input-border: rgba(92, 114, 177, 0.35);
+  --placeholder: #667596;
+
+  // Code & content
+  --code-bg: #0d1431;
+  --code-border: rgba(92, 114, 177, 0.25);
+  --code-shadow: 0 16px 40px -26px rgba(0, 0, 0, 0.8);
+  --code-text: #dbe5ff;
+  --code-highlight: rgba(45, 218, 240, 0.1);
+  --inline-code-bg: rgba(45, 218, 240, 0.1);
+  --inline-code-text: #9fe9f5;
+  --inline-code-border: rgba(45, 218, 240, 0.18);
+  --table-head-bg: rgba(22, 32, 68, 0.72);
+  --table-border: rgba(92, 114, 177, 0.25);
+  --table-hover: rgba(45, 218, 240, 0.025);
+  --quote-bg: rgba(45, 218, 240, 0.055);
+  --success-bg: rgba(61, 230, 176, 0.045);
+  --success-border: rgba(61, 230, 176, 0.28);
+  --footer-text: #73809e;
+  --selection-bg: rgba(45, 218, 240, 0.25);
+
+  // Hints
+  --hint-info: #2ddaf0;
+  --hint-info-bg: rgba(45, 218, 240, 0.08);
+  --hint-warning: #f5b94b;
+  --hint-warning-bg: rgba(245, 185, 75, 0.09);
+  --hint-danger: #ff7f96;
+  --hint-danger-bg: rgba(255, 127, 150, 0.09);
+
+  // Brand mark
+  --logo-plate-from: #12203c;
+  --logo-plate-to: #0b1730;
+  --logo-border-from: #2ddaf0;
+  --logo-border-to: #3de6b0;
+  --logo-ink-from: #2ddaf0;
+  --logo-ink-to: #3de6b0;
+  --logo-dot: #3de6b0;
+
+  // Syntax highlighting
+  --syn-comment: #7382a6;
+  --syn-keyword: #2ddaf0;
+  --syn-string: #3de6b0;
+  --syn-number: #f5b94b;
+  --syn-function: #84b2ff;
+  --syn-type: #7cdcf0;
+  --syn-builtin: #35e5f4;
+  --syn-variable: #d5def5;
+  --syn-operator: #b7c2db;
+  --syn-punctuation: #98a5c4;
+  --syn-deleted: #ff7f96;
+  --syn-inserted: #3de6b0;
+  --syn-error: #ff7f96;
+  --syn-diff-header: #2ddaf0;
+  --syn-deleted-bg: rgba(255, 127, 150, 0.1);
+  --syn-inserted-bg: rgba(61, 230, 176, 0.09);
 }

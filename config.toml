@@ -1,5 +1,6 @@
 baseURL = 'https://tech.lucumt.info'
 locale = 'zh-cn'
+defaultContentLanguage = 'zh'
 title = '个人笔记'
 
 [params]
@@ -19,6 +20,6 @@ pygmentsCodefencesGuessSyntax = true
     lineNoStart = 1
     lineNos = true
     lineNumbersInTable = false
-    noClasses = true
+    noClasses = false
     style = "perldoc"
     tabWidth = 4
