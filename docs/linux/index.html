@@ -4,197 +4,12 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="
+  
+    
+  
   Linux Shell快捷键
-  #
 
-关于快捷键的文章参考
-
-Vim快捷键[博客园]
-Vim快捷键[Linux.cn]
-
-
-  复制粘贴
-  #
-
-
-
-复制
-
-单行复制，将光标移动到将要复制的行处，按yy进行复制
-多行复制，将光标移动到将要复制的首行处，按nyy复制n行，其中n为1、2、3……
-
-yy复制一行，nyy复制n行
-
-
-粘贴，将光标移动到将要粘贴的行处，按p进行粘贴
-
-
-
-  方向键
-  #
-
-
-	
-			
-					快捷键
-					功能
-			
-	
-	
-			
-					h
-					光标向左移动一个字符
-			
-			
-					j 或 Ctrl &#43; J
-					光标向下移动一行
-			
-			
-					k 或 Ctrl &#43; P
-					光标向上移动一行
-			
-			
-					l
-					光标向右移动一个字符
-			
-			
-					0
-					（数字 0）移动光标至本行开头
-			
-			
-					$
-					移动光标至本行末尾
-			
-			
-					^
-					移动光标至本行第一个非空字符处
-			
-			
-					w
-					向前移动一个词 （上一个字母和数字组成的词之后）
-			
-			
-					W
-					向前移动一个词 （以空格分隔的词）
-			
-			
-					5w
-					向前移动五个词
-			
-			
-					b
-					向后移动一个词 （下一个字母和数字组成的词之前）
-			
-			
-					B
-					向后移动一个词 （以空格分隔的词）
-			
-			
-					5b
-					向后移动五个词
-			
-			
-					G
-					移动至文件末尾
-			
-			
-					gg
-					移动至文件开头
-			
-	
-
-
-  删除
-  #
-
-
-	
-			
-					快捷键
-					功能
-			
-	
-	
-			
-					x
-					删除光标处字符
-			
-			
-					dw
-					删除一个词
-			
-			
-					d0
-					删至行首
-			
-			
-					d$
-					删至行末
-			
-			
-					d)
-					删至句末
-			
-			
-					dgg
-					删至文件开头
-			
-			
-					dG
-					删至文件末尾
-			
-			
-					dd
-					删除该行
-			
-			
-					3dd
-					删除三行
-			
-	
-
-
-  搜索替换
-  #
-
-
-	
-			
-					快捷键
-					功能
-			
-	
-	
-			
-					/search_text
-					检索文档，在文档后面的部分搜索 search_text
-			
-			
-					?search_text
-					检索文档，在文档前面的部分搜索 search_text
-			
-			
-					n
-					移动到后一个检索结果
-			
-			
-					N
-					移动到前一个检索结果
-			
-			
-					:%s/original/replacement
-					检索第一个 “original” 字符串并将其替换成 “replacement”
-			
-			
-					:%s/original/replacement/g
-					检索并将所有的 “original” 替换为 “replacement”
-			
-			
-					:%s/original/replacement/gc
-					检索出所有的 “original” 字符串，但在替换成 “replacement” 前，先询问是否替换
-			
-	
-">
+关于快捷键的文章参考">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b21">
 <meta name="color-scheme" content="light dark">
@@ -204,20 +19,16 @@ yy复制一行，nyy复制n行
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><meta property="og:url" content="https://tech.lucumt.info/docs/linux/">
 	<meta property="og:site_name" content="个人笔记">
 	<meta property="og:title" content="Linux">
-	<meta property="og:description" content="Linux Shell快捷键 # 关于快捷键的文章参考
-Vim快捷键[博客园] Vim快捷键[Linux.cn] 复制粘贴 # 复制
-单行复制，将光标移动到将要复制的行处，按yy进行复制 多行复制，将光标移动到将要复制的首行处，按nyy复制n行，其中n为1、2、3…… yy复制一行，nyy复制n行
-粘贴，将光标移动到将要粘贴的行处，按p进行粘贴
-方向键 # 快捷键 功能 h 光标向左移动一个字符 j 或 Ctrl &#43; J 光标向下移动一行 k 或 Ctrl &#43; P 光标向上移动一行 l 光标向右移动一个字符 0 （数字 0）移动光标至本行开头 $ 移动光标至本行末尾 ^ 移动光标至本行第一个非空字符处 w 向前移动一个词 （上一个字母和数字组成的词之后） W 向前移动一个词 （以空格分隔的词） 5w 向前移动五个词 b 向后移动一个词 （下一个字母和数字组成的词之前） B 向后移动一个词 （以空格分隔的词） 5b 向后移动五个词 G 移动至文件末尾 gg 移动至文件开头 删除 # 快捷键 功能 x 删除光标处字符 dw 删除一个词 d0 删至行首 d$ 删至行末 d) 删至句末 dgg 删至文件开头 dG 删至文件末尾 dd 删除该行 3dd 删除三行 搜索替换 # 快捷键 功能 /search_text 检索文档，在文档后面的部分搜索 search_text ?search_text 检索文档，在文档前面的部分搜索 search_text n 移动到后一个检索结果 N 移动到前一个检索结果 :%s/original/replacement 检索第一个 “original” 字符串并将其替换成 “replacement” :%s/original/replacement/g 检索并将所有的 “original” 替换为 “replacement” :%s/original/replacement/gc 检索出所有的 “original” 字符串，但在替换成 “replacement” 前，先询问是否替换">
+	<meta property="og:description" content="Linux Shell快捷键 关于快捷键的文章参考">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="website">
 <title>Linux | 个人笔记</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/linux/">
-<link rel="stylesheet" href="/book.min.9e22dc09917e8c215179a8dd6ae231edd7d82b354fd2b19d8c2ecc18e946f954.css" integrity="sha256-niLcCZF&#43;jCFReajdauIx7dfYKzVP0rGdjC7MGOlG&#43;VQ=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.c2920ed3b8821699a809b7d06f3aaa323094a88525516355dbea6a6443211e58.css" integrity="sha256-wpIO07iCFpmoCbfQbzqqMjCUqIUlUWNV2&#43;pqZEMhHlg=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
+  <script defer src="/zh.search.min.63c555ff17de08c8dd4527a328cfe4a5d064b23b448f64dff0c4e4378ce6f89f.js" integrity="sha256-Y8VV/xfeCMjdRSejKM/kpdBksjtEj2Tf8MTkN4zm&#43;J8=" crossorigin="anonymous"></script>
 <link rel="alternate" type="application/rss+xml" href="https://tech.lucumt.info/docs/linux/index.xml" title="个人笔记" />
 <!--
 Made with Book Theme
@@ -2182,8 +1993,10 @@ https://github.com/alex-shpak/hugo-book
       
       
   <article class="markdown book-article"><h1 id="linux-shell快捷键">
+  <a class="anchor" href="#linux-shell%e5%bf%ab%e6%8d%b7%e9%94%ae" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   Linux Shell快捷键
-  <a class="anchor" href="#linux-shell%e5%bf%ab%e6%8d%b7%e9%94%ae">#</a>
 </h1>
 <p>关于快捷键的文章参考</p>
 <ul>
@@ -2191,8 +2004,10 @@ https://github.com/alex-shpak/hugo-book
 <li><a href="https://linux.cn/article-8144-1.html">Vim快捷键[Linux.cn]</a></li>
 </ul>
 <h2 id="复制粘贴">
+  <a class="anchor" href="#%e5%a4%8d%e5%88%b6%e7%b2%98%e8%b4%b4" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   复制粘贴
-  <a class="anchor" href="#%e5%a4%8d%e5%88%b6%e7%b2%98%e8%b4%b4">#</a>
 </h2>
 <ul>
 <li>
@@ -2208,171 +2023,183 @@ https://github.com/alex-shpak/hugo-book
 </li>
 </ul>
 <h2 id="方向键">
+  <a class="anchor" href="#%e6%96%b9%e5%90%91%e9%94%ae" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   方向键
-  <a class="anchor" href="#%e6%96%b9%e5%90%91%e9%94%ae">#</a>
 </h2>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: center">快捷键</th>
-					<th>功能</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: center"><code>h</code></td>
-					<td>光标向左移动一个字符</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>j</code> 或 <code>Ctrl + J</code></td>
-					<td>光标向下移动一行</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>k</code> 或 <code>Ctrl + P</code></td>
-					<td>光标向上移动一行</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>l</code></td>
-					<td>光标向右移动一个字符</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>0</code></td>
-					<td>（数字 0）移动光标至本行开头</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>$</code></td>
-					<td>移动光标至本行末尾</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>^</code></td>
-					<td>移动光标至本行第一个非空字符处</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>w</code></td>
-					<td>向前移动一个词 （上一个字母和数字组成的词之后）</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>W</code></td>
-					<td>向前移动一个词 （以空格分隔的词）</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>5w</code></td>
-					<td>向前移动五个词</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>b</code></td>
-					<td>向后移动一个词 （下一个字母和数字组成的词之前）</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>B</code></td>
-					<td>向后移动一个词 （以空格分隔的词）</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>5b</code></td>
-					<td>向后移动五个词</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>G</code></td>
-					<td>移动至文件末尾</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>gg</code></td>
-					<td>移动至文件开头</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: center">快捷键</th>
+        <th>功能</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center"><code>h</code></td>
+        <td>光标向左移动一个字符</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>j</code> 或 <code>Ctrl + J</code></td>
+        <td>光标向下移动一行</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>k</code> 或 <code>Ctrl + P</code></td>
+        <td>光标向上移动一行</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>l</code></td>
+        <td>光标向右移动一个字符</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>0</code></td>
+        <td>（数字 0）移动光标至本行开头</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>$</code></td>
+        <td>移动光标至本行末尾</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>^</code></td>
+        <td>移动光标至本行第一个非空字符处</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>w</code></td>
+        <td>向前移动一个词 （上一个字母和数字组成的词之后）</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>W</code></td>
+        <td>向前移动一个词 （以空格分隔的词）</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>5w</code></td>
+        <td>向前移动五个词</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>b</code></td>
+        <td>向后移动一个词 （下一个字母和数字组成的词之前）</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>B</code></td>
+        <td>向后移动一个词 （以空格分隔的词）</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>5b</code></td>
+        <td>向后移动五个词</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>G</code></td>
+        <td>移动至文件末尾</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>gg</code></td>
+        <td>移动至文件开头</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <h2 id="删除">
+  <a class="anchor" href="#%e5%88%a0%e9%99%a4" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   删除
-  <a class="anchor" href="#%e5%88%a0%e9%99%a4">#</a>
 </h2>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: center">快捷键</th>
-					<th>功能</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: center"><code>x</code></td>
-					<td>删除光标处字符</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>dw</code></td>
-					<td>删除一个词</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>d0</code></td>
-					<td>删至行首</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>d$</code></td>
-					<td>删至行末</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>d)</code></td>
-					<td>删至句末</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>dgg</code></td>
-					<td>删至文件开头</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>dG</code></td>
-					<td>删至文件末尾</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>dd</code></td>
-					<td>删除该行</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>3dd</code></td>
-					<td>删除三行</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: center">快捷键</th>
+        <th>功能</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center"><code>x</code></td>
+        <td>删除光标处字符</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>dw</code></td>
+        <td>删除一个词</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>d0</code></td>
+        <td>删至行首</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>d$</code></td>
+        <td>删至行末</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>d)</code></td>
+        <td>删至句末</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>dgg</code></td>
+        <td>删至文件开头</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>dG</code></td>
+        <td>删至文件末尾</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>dd</code></td>
+        <td>删除该行</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>3dd</code></td>
+        <td>删除三行</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <h2 id="搜索替换">
+  <a class="anchor" href="#%e6%90%9c%e7%b4%a2%e6%9b%bf%e6%8d%a2" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   搜索替换
-  <a class="anchor" href="#%e6%90%9c%e7%b4%a2%e6%9b%bf%e6%8d%a2">#</a>
 </h2>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: center">快捷键</th>
-					<th>功能</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: center"><code>/search_text</code></td>
-					<td>检索文档，在文档后面的部分搜索 search_text</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>?search_text</code></td>
-					<td>检索文档，在文档前面的部分搜索 search_text</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>n</code></td>
-					<td>移动到后一个检索结果</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>N</code></td>
-					<td>移动到前一个检索结果</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:%s/original/replacement</code></td>
-					<td>检索第一个 “original” 字符串并将其替换成 “replacement”</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:%s/original/replacement/g</code></td>
-					<td>检索并将所有的 “original” 替换为 “replacement”</td>
-			</tr>
-			<tr>
-					<td style="text-align: center"><code>:%s/original/replacement/gc</code></td>
-					<td>检索出所有的 “original” 字符串，但在替换成 “replacement” 前，先询问是否替换</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: center">快捷键</th>
+        <th>功能</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center"><code>/search_text</code></td>
+        <td>检索文档，在文档后面的部分搜索 search_text</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>?search_text</code></td>
+        <td>检索文档，在文档前面的部分搜索 search_text</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>n</code></td>
+        <td>移动到后一个检索结果</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>N</code></td>
+        <td>移动到前一个检索结果</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>:%s/original/replacement</code></td>
+        <td>检索第一个 “original” 字符串并将其替换成 “replacement”</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>:%s/original/replacement/g</code></td>
+        <td>检索并将所有的 “original” 替换为 “replacement”</td>
+      </tr>
+      <tr>
+        <td style="text-align: center"><code>:%s/original/replacement/gc</code></td>
+        <td>检索出所有的 “original” 字符串，但在替换成 “replacement” 前，先询问是否替换</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 </article>
  
       

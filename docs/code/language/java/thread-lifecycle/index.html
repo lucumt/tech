@@ -8,15 +8,10 @@
 线程生命周期很考验Java多线程编程的基本功
 
 
+  
+    
+  
   图解1
-  #
-
-
-
-  图解2
-  #
-
-
 
 ">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
@@ -29,7 +24,7 @@
 	<meta property="og:site_name" content="个人笔记">
 	<meta property="og:title" content="线程生命周期说明">
 	<meta property="og:description" content="说明
-线程生命周期很考验Java多线程编程的基本功 图解1 # 图解2 #">
+线程生命周期很考验Java多线程编程的基本功 图解1">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
@@ -37,9 +32,9 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/">
-<link rel="stylesheet" href="/book.min.9e22dc09917e8c215179a8dd6ae231edd7d82b354fd2b19d8c2ecc18e946f954.css" integrity="sha256-niLcCZF&#43;jCFReajdauIx7dfYKzVP0rGdjC7MGOlG&#43;VQ=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.c2920ed3b8821699a809b7d06f3aaa323094a88525516355dbea6a6443211e58.css" integrity="sha256-wpIO07iCFpmoCbfQbzqqMjCUqIUlUWNV2&#43;pqZEMhHlg=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
+  <script defer src="/zh.search.min.63c555ff17de08c8dd4527a328cfe4a5d064b23b448f64dff0c4e4378ce6f89f.js" integrity="sha256-Y8VV/xfeCMjdRSejKM/kpdBksjtEj2Tf8MTkN4zm&#43;J8=" crossorigin="anonymous"></script>
 <!--
 Made with Book Theme
 https://github.com/alex-shpak/hugo-book
@@ -2001,13 +1996,17 @@ https://github.com/alex-shpak/hugo-book
 线程生命周期很考验<code>Java</code>多线程编程的基本功
 </blockquote>
 <h1 id="图解1">
+  <a class="anchor" href="#%e5%9b%be%e8%a7%a31" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   图解1
-  <a class="anchor" href="#%e5%9b%be%e8%a7%a31">#</a>
 </h1>
 <p><img src="/img/code/java/%e7%ba%bf%e7%a8%8b%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f.jpg" alt="线程生命周期" title="线程生命周期"/></p>
 <h1 id="图解2">
+  <a class="anchor" href="#%e5%9b%be%e8%a7%a32" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   图解2
-  <a class="anchor" href="#%e5%9b%be%e8%a7%a32">#</a>
 </h1>
 <ul>
 <li><img src="/img/code/java/%e7%ba%bf%e7%a8%8b%e7%8a%b6%e6%80%81%e5%88%87%e6%8d%a2.png" alt="线程状态切换" title="线程状态切换"/></li>

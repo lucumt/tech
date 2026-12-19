@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="
+  
+    
+  
   复杂的过滤
-  #
 
  1import com.google.common.collect.Lists;
  2import lombok.AllArgsConstructor;
@@ -71,7 +73,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><meta property="og:url" content="https://tech.lucumt.info/docs/code/block/java-lambda-filter/">
 	<meta property="og:site_name" content="个人笔记">
 	<meta property="og:title" content="Java中利用Lambda进行过滤">
-	<meta property="og:description" content="复杂的过滤 # 1import com.google.common.collect.Lists; 2import lombok.AllArgsConstructor; 3import lombok.Data; 4import org.apache.commons.lang3.StringUtils; 5 6import java.util.List; 7import java.util.stream.Collectors; 8 9public class FilterTest { 10 11 public static void testData() { 12 List&lt;Record&gt; recordsA = Lists.newArrayList( 13 new Record(&#34;A&#34;, &#34;a1&#34;), 14 new Record(&#34;A&#34;, &#34;a2&#34;), 15 new Record(&#34;A&#34;, &#34;a4&#34;), 16 new Record(&#34;A&#34;, &#34;a5&#34;), 17 new Record(&#34;B&#34;, &#34;b1&#34;), 18 new Record(&#34;B&#34;, &#34;b2&#34;), 19 new Record(&#34;B&#34;, &#34;b7&#34;), 20 new Record(&#34;D&#34;, &#34;b7&#34;) 21 ); 22 List&lt;Record&gt; recordsB = Lists.newArrayList( 23 new Record(&#34;A&#34;, &#34;a1&#34;), 24 new Record(&#34;A&#34;, &#34;a2&#34;), 25 new Record(&#34;A&#34;, &#34;a3&#34;), 26 new Record(&#34;B&#34;, &#34;b1&#34;), 27 new Record(&#34;B&#34;, &#34;b2&#34;), 28 new Record(&#34;B&#34;, &#34;b3&#34;), 29 new Record(&#34;B&#34;, &#34;a1&#34;), 30 new Record(&#34;C&#34;, &#34;c1&#34;), 31 new Record(&#34;C&#34;, &#34;c2&#34;), 32 new Record(&#34;C&#34;, &#34;b1&#34;) 33 ); 34 35 // 查找出新增的 36 List&lt;Record&gt; addRecordsA = recordsB.stream().filter(n -&gt; recordsA.stream().noneMatch(o -&gt; StringUtils.equals(o.getCate(), n.getCate()))).collect(Collectors.toList()); 37 List&lt;Record&gt; addRecordsB = recordsB.stream().filter(n -&gt; recordsA.stream().filter(o -&gt; StringUtils.equals(o.getCate(), n.getCate())).noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 38 List&lt;Record&gt; addRecordsC = recordsB.stream().filter(n -&gt; recordsA.stream().noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 39 System.out.println(addRecordsA); 40 System.out.println(addRecordsB); // 只有这个符合要求 41 System.out.println(addRecordsC); 42 43 // 查找删除的 44 List&lt;Record&gt; deleteRecordsB = recordsA.stream().filter(n -&gt; recordsB.stream().filter(o -&gt; StringUtils.equals(o.getCate(), n.getCate())).noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 45 System.out.println(deleteRecordsB); 46 } 47 48 @Data 49 @AllArgsConstructor 50 public static class Record { 51 private String cate; 52 private String prod; 53 } 54}">
+	<meta property="og:description" content="复杂的过滤 1import com.google.common.collect.Lists; 2import lombok.AllArgsConstructor; 3import lombok.Data; 4import org.apache.commons.lang3.StringUtils; 5 6import java.util.List; 7import java.util.stream.Collectors; 8 9public class FilterTest { 10 11 public static void testData() { 12 List&lt;Record&gt; recordsA = Lists.newArrayList( 13 new Record(&#34;A&#34;, &#34;a1&#34;), 14 new Record(&#34;A&#34;, &#34;a2&#34;), 15 new Record(&#34;A&#34;, &#34;a4&#34;), 16 new Record(&#34;A&#34;, &#34;a5&#34;), 17 new Record(&#34;B&#34;, &#34;b1&#34;), 18 new Record(&#34;B&#34;, &#34;b2&#34;), 19 new Record(&#34;B&#34;, &#34;b7&#34;), 20 new Record(&#34;D&#34;, &#34;b7&#34;) 21 ); 22 List&lt;Record&gt; recordsB = Lists.newArrayList( 23 new Record(&#34;A&#34;, &#34;a1&#34;), 24 new Record(&#34;A&#34;, &#34;a2&#34;), 25 new Record(&#34;A&#34;, &#34;a3&#34;), 26 new Record(&#34;B&#34;, &#34;b1&#34;), 27 new Record(&#34;B&#34;, &#34;b2&#34;), 28 new Record(&#34;B&#34;, &#34;b3&#34;), 29 new Record(&#34;B&#34;, &#34;a1&#34;), 30 new Record(&#34;C&#34;, &#34;c1&#34;), 31 new Record(&#34;C&#34;, &#34;c2&#34;), 32 new Record(&#34;C&#34;, &#34;b1&#34;) 33 ); 34 35 // 查找出新增的 36 List&lt;Record&gt; addRecordsA = recordsB.stream().filter(n -&gt; recordsA.stream().noneMatch(o -&gt; StringUtils.equals(o.getCate(), n.getCate()))).collect(Collectors.toList()); 37 List&lt;Record&gt; addRecordsB = recordsB.stream().filter(n -&gt; recordsA.stream().filter(o -&gt; StringUtils.equals(o.getCate(), n.getCate())).noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 38 List&lt;Record&gt; addRecordsC = recordsB.stream().filter(n -&gt; recordsA.stream().noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 39 System.out.println(addRecordsA); 40 System.out.println(addRecordsB); // 只有这个符合要求 41 System.out.println(addRecordsC); 42 43 // 查找删除的 44 List&lt;Record&gt; deleteRecordsB = recordsA.stream().filter(n -&gt; recordsB.stream().filter(o -&gt; StringUtils.equals(o.getCate(), n.getCate())).noneMatch(o -&gt; StringUtils.equals(o.getProd(), n.getProd()))).collect(Collectors.toList()); 45 System.out.println(deleteRecordsB); 46 } 47 48 @Data 49 @AllArgsConstructor 50 public static class Record { 51 private String cate; 52 private String prod; 53 } 54}">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
@@ -79,9 +81,9 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/code/block/java-lambda-filter/">
-<link rel="stylesheet" href="/book.min.9e22dc09917e8c215179a8dd6ae231edd7d82b354fd2b19d8c2ecc18e946f954.css" integrity="sha256-niLcCZF&#43;jCFReajdauIx7dfYKzVP0rGdjC7MGOlG&#43;VQ=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.c2920ed3b8821699a809b7d06f3aaa323094a88525516355dbea6a6443211e58.css" integrity="sha256-wpIO07iCFpmoCbfQbzqqMjCUqIUlUWNV2&#43;pqZEMhHlg=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
+  <script defer src="/zh.search.min.63c555ff17de08c8dd4527a328cfe4a5d064b23b448f64dff0c4e4378ce6f89f.js" integrity="sha256-Y8VV/xfeCMjdRSejKM/kpdBksjtEj2Tf8MTkN4zm&#43;J8=" crossorigin="anonymous"></script>
 <!--
 Made with Book Theme
 https://github.com/alex-shpak/hugo-book
@@ -2038,8 +2040,10 @@ https://github.com/alex-shpak/hugo-book
       
       
   <article class="markdown book-article"><h1 id="复杂的过滤">
+  <a class="anchor" href="#%e5%a4%8d%e6%9d%82%e7%9a%84%e8%bf%87%e6%bb%a4" aria-label="Permalink">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path transform="translate(0 1024) scale(1 -1)" fill="currentColor" d="M474.112 204.8c-8.559 14.643-13.613 32.239-13.613 51.016 0 19.135 5.248 37.044 14.384 52.366l-0.259-0.469c79.299 6.646 141.144 72.648 141.144 153.094 0 84.831-68.769 153.6-153.6 153.6-0.481 0-0.961-0.002-1.441-0.007l0.073 0.001h-204.8c-84.831 0-153.6-68.769-153.6-153.6s68.769-153.6 153.6-153.6v0h4.096c-2.706-15.393-4.254-33.116-4.254-51.2s1.547-35.807 4.516-53.044l-0.263 1.844h-4.096c-141.385 0-256 114.615-256 256s114.615 256 256 256v0h204.8c1.982 0.055 4.315 0.087 6.656 0.087 141.433 0 256.087-114.654 256.087-256.087 0-139.092-110.89-252.284-249.087-255.993l-0.343-0.007zM549.888 512c8.559-14.643 13.613-32.239 13.613-51.016 0-19.135-5.248-37.044-14.384-52.366l0.259 0.469c-79.299-6.646-141.144-72.648-141.144-153.094 0-84.831 68.769-153.6 153.6-153.6 0.481 0 0.961 0.002 1.441 0.007l-0.073-0.001h204.8c84.831 0 153.6 68.769 153.6 153.6s-68.769 153.6-153.6 153.6v0h-4.096c2.706 15.393 4.254 33.116 4.254 51.2s-1.547 35.807-4.516 53.044l0.263-1.844h4.096c141.385 0 256-114.615 256-256s-114.615-256-256-256v0h-204.8c-1.982-0.055-4.315-0.087-6.656-0.087-141.433 0-256.087 114.654-256.087 256.087 0 139.092 110.89 252.284 249.087 255.993l0.343 0.007z"/></svg>
+  </a>
   复杂的过滤
-  <a class="anchor" href="#%e5%a4%8d%e6%9d%82%e7%9a%84%e8%bf%87%e6%bb%a4">#</a>
 </h1>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">com.google.common.collect.Lists</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">lombok.AllArgsConstructor</span><span class="p">;</span><span class="w">
