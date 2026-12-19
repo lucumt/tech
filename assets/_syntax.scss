@@ -71,6 +71,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+// Single-line code blocks don't need line numbers
+.chroma code:has(> .line:only-child) .ln {
+  display: none;
+}
+
 .chroma .hl {
   background: var(--code-highlight);
 }

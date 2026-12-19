@@ -472,7 +472,7 @@ a {
 .book-page > .markdown {
   background: var(--card-gradient);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 5px;
   box-shadow: var(--shadow-card);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -480,6 +480,7 @@ a {
 
 .markdown.book-article {
   padding: clamp(1.5rem, 3.2vw, 2.6rem) clamp(1.25rem, 3.4vw, 2.9rem);
+  border-radius: 5px;
 }
 
 .book-page > .markdown.book-post {
@@ -1094,7 +1095,7 @@ ul.pagination {
 
   .markdown.book-article {
     padding: 1.35rem 1.1rem;
-    border-radius: 15px;
+    border-radius: 5px;
   }
 
   .markdown {
