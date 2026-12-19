@@ -95,9 +95,9 @@ $hint-colors: (
   --placeholder: #66768c;
 
   // Code & content
-  --code-bg: #f7fbff;
-  --code-border: rgba(21, 42, 74, 0.1);
-  --code-shadow: 0 14px 34px -28px rgba(20, 53, 93, 0.35);
+  --code-bg: #edf4fb;
+  --code-border: rgba(21, 42, 74, 0.14);
+  --code-shadow: 0 14px 34px -28px rgba(20, 53, 93, 0.38);
   --code-text: #1f304d;
   --code-highlight: rgba(45, 218, 240, 0.12);
   --inline-code-bg: #e7f7fb;
@@ -130,22 +130,24 @@ $hint-colors: (
   --logo-dot: #0e9f6e;
 
   // Syntax highlighting
-  --syn-comment: #7b8da6;
-  --syn-keyword: #067a92;
+  --syn-comment: #7f8ea4;
+  --syn-keyword: #1d4ed8;
+  --syn-control: #a21caf;
+  --syn-constant: #c2410c;
   --syn-string: #0b7a5d;
-  --syn-number: #b45309;
-  --syn-function: #1a5fa8;
-  --syn-type: #0b6f86;
-  --syn-builtin: #0b8199;
-  --syn-variable: #33465f;
-  --syn-operator: #5d6f88;
-  --syn-punctuation: #6b7c94;
+  --syn-number: #c2410c;
+  --syn-function: #7c3aed;
+  --syn-type: #0e7490;
+  --syn-builtin: #0e7490;
+  --syn-variable: #2b3d5c;
+  --syn-operator: #55657d;
+  --syn-punctuation: #73839a;
   --syn-deleted: #c92a43;
   --syn-inserted: #0b7a5d;
   --syn-error: #c92a43;
-  --syn-diff-header: #067a92;
-  --syn-deleted-bg: rgba(201, 42, 67, 0.08);
-  --syn-inserted-bg: rgba(11, 122, 93, 0.08);
+  --syn-diff-header: #0b63c5;
+  --syn-deleted-bg: rgba(201, 42, 67, 0.1);
+  --syn-inserted-bg: rgba(11, 122, 93, 0.1);
 }
 
 @mixin theme-dark {
@@ -249,20 +251,22 @@ $hint-colors: (
   --logo-dot: #3de6b0;
 
   // Syntax highlighting
-  --syn-comment: #7382a6;
-  --syn-keyword: #2ddaf0;
-  --syn-string: #3de6b0;
-  --syn-number: #f5b94b;
-  --syn-function: #84b2ff;
-  --syn-type: #7cdcf0;
-  --syn-builtin: #35e5f4;
+  --syn-comment: #7c8bb0;
+  --syn-keyword: #8ab4ff;
+  --syn-control: #ff7ac6;
+  --syn-constant: #ffb454;
+  --syn-string: #45ecc0;
+  --syn-number: #ffb454;
+  --syn-function: #cfa9ff;
+  --syn-type: #2ddaf0;
+  --syn-builtin: #2ddaf0;
   --syn-variable: #d5def5;
-  --syn-operator: #b7c2db;
-  --syn-punctuation: #98a5c4;
+  --syn-operator: #a9b8d8;
+  --syn-punctuation: #8fa0c4;
   --syn-deleted: #ff7f96;
   --syn-inserted: #3de6b0;
   --syn-error: #ff7f96;
-  --syn-diff-header: #2ddaf0;
-  --syn-deleted-bg: rgba(255, 127, 150, 0.1);
-  --syn-inserted-bg: rgba(61, 230, 176, 0.09);
+  --syn-diff-header: #7aa2ff;
+  --syn-deleted-bg: rgba(255, 127, 150, 0.12);
+  --syn-inserted-bg: rgba(61, 230, 176, 0.1);
 }

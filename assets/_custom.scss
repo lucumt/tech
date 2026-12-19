@@ -178,7 +178,7 @@ a {
     padding: 0 0.85rem 0 2.3rem;
     background: var(--input-bg);
     border: 1px solid var(--input-border);
-    border-radius: 10px;
+    border-radius: 5px;
     color: var(--foreground);
     font-family: inherit;
     font-size: 0.84rem;
@@ -227,7 +227,7 @@ a {
   list-style: none;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 5px;
   box-shadow: var(--shadow-dropdown);
 
   &:empty {
