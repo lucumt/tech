@@ -1,53 +1,57 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>网络安全 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/network/security/</link>
-    <description>Recent content in 网络安全 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/network/security/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>HTTPS连接建立过程</title>
-      <link>https://tech.lucumt.info/docs/network/security/https-handshake/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/https-handshake/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>HTTPS连接过程揭秘</title>
-      <link>https://tech.lucumt.info/docs/network/security/https-under-the-hood/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/https-under-the-hood/</guid>
-      <description>HTTPS Under the Hood&#xA;HTTPS is a secure way to share information on the internet. It encrypts data transfer between client and server.&#xA;But without common encryption key, how data is encrypted?&#xA;1 - Server Certificate Check - Client and server exchange &amp;ldquo;HELLO&amp;rdquo; messages - Server sends its certificate - Client verifies it with a Certificate Authority&#xA;2 - Key Exchange - Client extracts server&amp;rsquo;s public key, creates a session key - They agree on a cipher suite - Client encrypts session key using server&amp;rsquo;s public key - Server decrypts it</description>
-    </item>
-    <item>
-      <title>HTTPS是如何工作的-1</title>
-      <link>https://tech.lucumt.info/docs/network/security/how-https-works-1/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/how-https-works-1/</guid>
-      <description>HTTPS: Safeguards your data from eavesdroppers and breaches. Understand how encryption and digital certificates create an impregnable shield.&#xA;SSL Handshake: Behind the Scenes — Witness the cryptographic protocols that establish a secure connection. Experience the intricate exchange of keys and negotiation.&#xA;Secure Data Transmission: Navigating the Tunnel — Journey through the encrypted tunnel forged by HTTPS. Learn how your information travels while shielded from cyber threats.&#xA;HTML&amp;rsquo;s Role: Peek into HTML&amp;rsquo;s role in structuring the web.</description>
-    </item>
-    <item>
-      <title>HTTPS是如何工作的-2</title>
-      <link>https://tech.lucumt.info/docs/network/security/how-https-works-2/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/how-https-works-2/</guid>
-      <description>How does HTTPS work? . . Hypertext Transfer Protocol Secure (HTTPS) is an extension of the Hypertext Transfer Protocol (HTTP.) HTTPS transmits encrypted data using Transport Layer Security (TLS.) If the data is hijacked online, all the hijacker gets is binary code.&#xA;How is the data encrypted and decrypted?&#xA;Step 1 - The client (browser) and the server establish a TCP connection.&#xA;Step 2 - The client sends a “client hello” to the server.</description>
-    </item>
-    <item>
-      <title>网络安全学习线路图</title>
-      <link>https://tech.lucumt.info/docs/network/security/rodamap-for-learning-cyber-security/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/rodamap-for-learning-cyber-security/</guid>
-      <description>Cybersecurity is crucial for protecting information and systems from theft, damage, and unauthorized access. Whether you&amp;rsquo;re a beginner or looking to advance your technical skills, there are numerous resources and paths you can take to learn more about cybersecurity. Here are some structured suggestions to help you get started or deepen your knowledge:&#xA;🔹 Security Architecture 🔹 Frameworks &amp;amp; Standards 🔹 Application Security 🔹 Risk Assessment 🔹 Enterprise Risk Management 🔹 Threat Intelligence 🔹 Security Operation</description>
-    </item>
-    <item>
-      <title>SSH是如何工作的</title>
-      <link>https://tech.lucumt.info/docs/network/security/how-ssh-works/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/network/security/how-ssh-works/</guid>
-      <description>SSH Under the Hood&#xA;Secure Shell (SSH) creates an encrypted channel between client and server. The process begins with a TCP connection, followed by version negotiation. Both parties then agree on encryption algorithms, key exchange methods, and message authentication codes. The client and server perform a key exchange (typically using Diffie-Hellman) to securely generate a shared session key for encrypting the connection. For authentication, SSH commonly uses public key authentication.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>网络安全 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/network/security/</link>
+		<description>Recent content in 网络安全 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/network/security/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>HTTPS连接过程揭秘</title>
+				<link>https://tech.lucumt.info/docs/network/security/https-under-the-hood/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/https-under-the-hood/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/https-under-the-hood.jfif&#34; alt=&#34;HTTPS连接建立过程&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;HTTPS Under the Hood&lt;/p&gt;&#xA;&lt;p&gt;HTTPS is a secure way to share information on the internet. It encrypts data transfer between client and server.&lt;/p&gt;&#xA;&lt;p&gt;But without common encryption key, how data is encrypted?&lt;/p&gt;&#xA;&lt;p&gt;1 - Server Certificate Check&#xA;- Client and server exchange &amp;ldquo;HELLO&amp;rdquo; messages&#xA;- Server sends its certificate&#xA;- Client verifies it with a Certificate Authority&lt;/p&gt;&#xA;&lt;p&gt;2 - Key Exchange&#xA;- Client extracts server&amp;rsquo;s public key, creates a session key&#xA;- They agree on a cipher suite&#xA;- Client encrypts session key using server&amp;rsquo;s public key&#xA;- Server decrypts it&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>HTTPS连接建立过程</title>
+				<link>https://tech.lucumt.info/docs/network/security/https-handshake/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/https-handshake/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/https-handshake.jpeg&#34; alt=&#34;HTTPS连接建立过程&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>HTTPS是如何工作的-1</title>
+				<link>https://tech.lucumt.info/docs/network/security/how-https-works-1/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/how-https-works-1/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/how-https-works.jfif&#34; alt=&#34;HTTPS是如何工作的&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;HTTPS: Safeguards your data from eavesdroppers and breaches. Understand how encryption and digital certificates create an impregnable shield.&lt;/p&gt;&#xA;&lt;p&gt;SSL Handshake: Behind the Scenes — Witness the cryptographic protocols that establish a secure connection. Experience the intricate exchange of keys and negotiation.&lt;/p&gt;&#xA;&lt;p&gt;Secure Data Transmission: Navigating the Tunnel — Journey through the encrypted tunnel forged by HTTPS. Learn how your information travels while shielded from cyber threats.&lt;/p&gt;&#xA;&lt;p&gt;HTML&amp;rsquo;s Role: Peek into HTML&amp;rsquo;s role in structuring the web. Uncover how hyperlinks and content come together seamlessly. And why is it called HYPER TEXT.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>HTTPS是如何工作的-2</title>
+				<link>https://tech.lucumt.info/docs/network/security/how-https-works-2/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/how-https-works-2/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/how-does-https-work.jfif&#34; alt=&#34;HTTPS是如何工作的&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;How does HTTPS work?&#xA;.&#xA;.&#xA;Hypertext Transfer Protocol Secure (HTTPS) is an extension of the Hypertext Transfer Protocol (HTTP.) HTTPS transmits encrypted data using Transport Layer Security (TLS.) If the data is hijacked online, all the hijacker gets is binary code.&lt;/p&gt;&#xA;&lt;p&gt;How is the data encrypted and decrypted?&lt;/p&gt;&#xA;&lt;p&gt;Step 1 - The client (browser) and the server establish a TCP connection.&lt;/p&gt;&#xA;&lt;p&gt;Step 2 - The client sends a “client hello” to the server. The message contains a set of necessary encryption algorithms (cipher suites) and the latest TLS version it can support. The server responds with a “server hello” so the browser knows whether it can support the algorithms and TLS version.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>网络安全学习线路图</title>
+				<link>https://tech.lucumt.info/docs/network/security/rodamap-for-learning-cyber-security/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/rodamap-for-learning-cyber-security/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/rodamap-for-learning-cyber-security.gif&#34; alt=&#34;网络安全学习线路图&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Cybersecurity is crucial for protecting information and systems from theft, damage, and unauthorized access. Whether you&amp;rsquo;re a beginner or looking to advance your technical skills, there are numerous resources and paths you can take to learn more about cybersecurity. Here are some structured suggestions to help you get started or deepen your knowledge:&lt;/p&gt;&#xA;&lt;p&gt;🔹 Security Architecture&#xA;🔹 Frameworks &amp;amp; Standards&#xA;🔹 Application Security&#xA;🔹 Risk Assessment&#xA;🔹 Enterprise Risk Management&#xA;🔹 Threat Intelligence&#xA;🔹 Security Operation&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>SSH是如何工作的</title>
+				<link>https://tech.lucumt.info/docs/network/security/how-ssh-works/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/network/security/how-ssh-works/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/network/how-ssh-works.jfif&#34; alt=&#34;SSH是如何工作的&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;SSH Under the Hood&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Secure Shell (SSH) creates an encrypted channel between client and server.&lt;/li&gt;&#xA;&lt;li&gt;The process begins with a TCP connection, followed by version negotiation.&lt;/li&gt;&#xA;&lt;li&gt;Both parties then agree on encryption algorithms, key exchange methods, and message authentication codes.&lt;/li&gt;&#xA;&lt;li&gt;The client and server perform a key exchange (typically using Diffie-Hellman) to securely generate a shared session key for encrypting the connection.&lt;/li&gt;&#xA;&lt;li&gt;For authentication, SSH commonly uses public key authentication.&lt;/li&gt;&#xA;&lt;li&gt;The server verifies the client&amp;rsquo;s identity through a challenge-response mechanism using the client&amp;rsquo;s public key, without the private key ever being transmitted.&lt;/li&gt;&#xA;&lt;li&gt;Once authenticated, the session key encrypts all further communication, providing a secure channel.&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
 </rss>

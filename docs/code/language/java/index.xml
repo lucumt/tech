@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>java on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/code/language/java/</link>
-    <description>Recent content in java on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/code/language/java/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>线程生命周期说明</title>
-      <link>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</guid>
-      <description> 说明&#xA;线程生命周期很考验Java多线程编程的基本功 图解1 # 图解2 # </description>
-    </item>
-  </channel>
+	<channel>
+		<title>java on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/code/language/java/</link>
+		<description>Recent content in java on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/code/language/java/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>线程生命周期说明</title>
+				<link>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</guid>
+				<description>&lt;blockquote class=&#34;book-hint info&#34;&gt;&#xA;  &lt;strong&gt;说明&lt;/strong&gt;&lt;br&gt;&#xA;线程生命周期很考验&lt;code&gt;Java&lt;/code&gt;多线程编程的基本功&#xA;&lt;/blockquote&gt;&#xA;&lt;h1 id=&#34;图解1&#34;&gt;&#xA;  图解1&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#%e5%9b%be%e8%a7%a31&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/java/%e7%ba%bf%e7%a8%8b%e7%94%9f%e5%91%bd%e5%91%a8%e6%9c%9f.jpg&#34; alt=&#34;线程生命周期&#34; title=&#34;线程生命周期&#34;/&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;图解2&#34;&gt;&#xA;  图解2&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#%e5%9b%be%e8%a7%a32&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/java/%e7%ba%bf%e7%a8%8b%e7%8a%b6%e6%80%81%e5%88%87%e6%8d%a2.png&#34; alt=&#34;线程状态切换&#34; title=&#34;线程状态切换&#34;/&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
 </rss>

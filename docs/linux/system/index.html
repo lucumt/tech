@@ -4,23 +4,24 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://tech.lucumt.info/docs/linux/system/">
-  <meta property="og:site_name" content="个人笔记">
-  <meta property="og:title" content="Linux系统">
-  <meta property="og:locale" content="zh_cn">
-  <meta property="og:type" content="website">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b21">
+<meta name="color-scheme" content="light dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><meta property="og:url" content="https://tech.lucumt.info/docs/linux/system/">
+	<meta property="og:site_name" content="个人笔记">
+	<meta property="og:title" content="Linux系统">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="website">
 <title>Linux系统 | 个人笔记</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/linux/system/">
-<link rel="stylesheet" href="/book.min.b3ccae268f9c38a56a5e1cbf66c98d5332f11265d451c193c90d21d18270625f.css" integrity="sha256-s8yuJo&#43;cOKVqXhy/ZsmNUzLxEmXUUcGTyQ0h0YJwYl8=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.07b455f3b469fc1012dfeaac5d4a4f0977be51ae403a45ca12bb3f354717082a.css" integrity="sha256-B7RV87Rp/BAS3&#43;qsXUpPCXe&#43;Ua5AOkXKErs/NUcXCCo=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/en.search.min.b398cd9d1d1ca53a62f350bd95123765cabdf63a08a069c34d8af34e5df05f37.js" integrity="sha256-s5jNnR0cpTpi81C9lRI3Zcq99joIoGnDTYrzTl3wXzc=" crossorigin="anonymous"></script>
-
-  
-
+  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
 <link rel="alternate" type="application/rss+xml" href="https://tech.lucumt.info/docs/linux/system/index.xml" title="个人笔记" />
 <!--
 Made with Book Theme
@@ -37,13 +38,32 @@ https://github.com/alex-shpak/hugo-book
         
   <nav>
 <h2 class="book-brand">
-  <a class="flex align-center" href="/"><span>个人笔记</span>
+  <a class="flex align-center" href="/">
+    <svg class="book-brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="brandPlate" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-plate-a" offset="0"/>
+          <stop class="brand-stop-plate-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandBorder" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-border-a" offset="0"/>
+          <stop class="brand-stop-border-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandInk" x1="11" y1="26" x2="29" y2="13" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-ink-a" offset="0"/>
+          <stop class="brand-stop-ink-b" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
+      <path d="M12.5 14.5h15M12.5 20h11.5M12.5 25.5h7" fill="none" stroke="url(#brandInk)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="brand-dot" cx="27.2" cy="25.5" r="1.9"/>
+    </svg><span>个人笔记</span>
   </a>
 </h2>
 
 
 <div class="book-search hidden">
-  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
   <div class="book-search-spinner hidden"></div>
   <ul id="book-search-results"></ul>
 </div>
@@ -74,8 +94,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bf811b2740dc219e21d86019d2c3653d" class="toggle"  />
-    <label for="section-bf811b2740dc219e21d86019d2c3653d" class="flex justify-between">
+    <input type="checkbox" id="section-28462b672dbc73ca514dabe4b73173d5" class="toggle"  />
+    <label for="section-28462b672dbc73ca514dabe4b73173d5" class="flex justify-between">
       <a role="button" class="">AI</a>
     </label>
   
@@ -160,8 +180,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-52a19f941dcfe66de6ed1cd418a84103" class="toggle" checked />
-    <label for="section-52a19f941dcfe66de6ed1cd418a84103" class="flex justify-between">
+    <input type="checkbox" id="section-d0bb97656311d8b1fc47e2bbe273d440" class="toggle" checked />
+    <label for="section-d0bb97656311d8b1fc47e2bbe273d440" class="flex justify-between">
       <a href="/docs/linux/" class="">Linux</a>
     </label>
   
@@ -176,8 +196,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a7afcaf46e150f46a978893f31be4a48" class="toggle" checked />
-    <label for="section-a7afcaf46e150f46a978893f31be4a48" class="flex justify-between">
+    <input type="checkbox" id="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="toggle" checked />
+    <label for="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="flex justify-between">
       <a role="button" class="active">Linux系统</a>
     </label>
   
@@ -241,8 +261,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-cba71af17e8e2d095fdfaf1ec847ef89" class="toggle"  />
-    <label for="section-cba71af17e8e2d095fdfaf1ec847ef89" class="flex justify-between">
+    <input type="checkbox" id="section-e56dc476bfb7b9802c122751c86af811" class="toggle"  />
+    <label for="section-e56dc476bfb7b9802c122751c86af811" class="flex justify-between">
       <a role="button" class="">算法</a>
     </label>
   
@@ -301,8 +321,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5d396b9ad5f816a37baf43734deffc7c" class="toggle"  />
-    <label for="section-5d396b9ad5f816a37baf43734deffc7c" class="flex justify-between">
+    <input type="checkbox" id="section-072b235123cc9a7207da0f7eeef71379" class="toggle"  />
+    <label for="section-072b235123cc9a7207da0f7eeef71379" class="flex justify-between">
       <a role="button" class="">网络</a>
     </label>
   
@@ -317,8 +337,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-6dc6641999616ff5956127a7d7fee321" class="toggle"  />
-    <label for="section-6dc6641999616ff5956127a7d7fee321" class="flex justify-between">
+    <input type="checkbox" id="section-6af5723bd09e7504b2f5a19f43a1aa30" class="toggle"  />
+    <label for="section-6af5723bd09e7504b2f5a19f43a1aa30" class="flex justify-between">
       <a role="button" class="">网络安全</a>
     </label>
   
@@ -333,7 +353,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
+    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
   
 
         </li>
@@ -346,7 +366,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
+    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
   
 
         </li>
@@ -512,8 +532,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-2c49013a399c9c118baaabbde9c86f47" class="toggle"  />
-    <label for="section-2c49013a399c9c118baaabbde9c86f47" class="flex justify-between">
+    <input type="checkbox" id="section-14a4e0f1171431fd63d2fe06ce32437d" class="toggle"  />
+    <label for="section-14a4e0f1171431fd63d2fe06ce32437d" class="flex justify-between">
       <a role="button" class="">安全</a>
     </label>
   
@@ -624,8 +644,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-87454da32634ac3c44203f52e01458ea" class="toggle"  />
-    <label for="section-87454da32634ac3c44203f52e01458ea" class="flex justify-between">
+    <input type="checkbox" id="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="toggle"  />
+    <label for="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="flex justify-between">
       <a role="button" class="">运维</a>
     </label>
   
@@ -697,8 +717,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-28a50411accaecc16bc0763b9c190330" class="toggle"  />
-    <label for="section-28a50411accaecc16bc0763b9c190330" class="flex justify-between">
+    <input type="checkbox" id="section-5b5ac6e1978ac91412e4f77a2aae133e" class="toggle"  />
+    <label for="section-5b5ac6e1978ac91412e4f77a2aae133e" class="flex justify-between">
       <a role="button" class="">工具</a>
     </label>
   
@@ -713,8 +733,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="toggle"  />
-    <label for="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="flex justify-between">
+    <input type="checkbox" id="section-910ad3d96eabe60cde139ddcb303453a" class="toggle"  />
+    <label for="section-910ad3d96eabe60cde139ddcb303453a" class="flex justify-between">
       <a role="button" class="">Git</a>
     </label>
   
@@ -778,8 +798,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-b0b4a016bddda14181aeb79f92565d38" class="toggle"  />
-    <label for="section-b0b4a016bddda14181aeb79f92565d38" class="flex justify-between">
+    <input type="checkbox" id="section-40d11d0d8de3a02afd9e3b22638208aa" class="toggle"  />
+    <label for="section-40d11d0d8de3a02afd9e3b22638208aa" class="flex justify-between">
       <a role="button" class="">编程</a>
     </label>
   
@@ -794,8 +814,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-568f71b95ca56c34a1f8e3361712f1c0" class="toggle"  />
-    <label for="section-568f71b95ca56c34a1f8e3361712f1c0" class="flex justify-between">
+    <input type="checkbox" id="section-785e618368675c541bf8689cfd8bbef8" class="toggle"  />
+    <label for="section-785e618368675c541bf8689cfd8bbef8" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -971,8 +991,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-355a174475df5241187c1a79bd3c62e8" class="toggle"  />
-    <label for="section-355a174475df5241187c1a79bd3c62e8" class="flex justify-between">
+    <input type="checkbox" id="section-555fe8277865e0849460f7a5582711d4" class="toggle"  />
+    <label for="section-555fe8277865e0849460f7a5582711d4" class="flex justify-between">
       <a href="/docs/code/front/" class="">前端</a>
     </label>
   
@@ -1018,8 +1038,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a492e0e982492102fba29e206d0fb4b6" class="toggle"  />
-    <label for="section-a492e0e982492102fba29e206d0fb4b6" class="flex justify-between">
+    <input type="checkbox" id="section-d670e2cb7dfff03b269820addd51944c" class="toggle"  />
+    <label for="section-d670e2cb7dfff03b269820addd51944c" class="flex justify-between">
       <a role="button" class="">代码块</a>
     </label>
   
@@ -1130,8 +1150,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-696d705a2b46c69b305b09d50c7e21e8" class="toggle"  />
-    <label for="section-696d705a2b46c69b305b09d50c7e21e8" class="flex justify-between">
+    <input type="checkbox" id="section-883fefb74b28015c0e967d3af06d66ad" class="toggle"  />
+    <label for="section-883fefb74b28015c0e967d3af06d66ad" class="flex justify-between">
       <a role="button" class="">编程语言</a>
     </label>
   
@@ -1146,8 +1166,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-60c2211b06a947c255130fbdea00bc3c" class="toggle"  />
-    <label for="section-60c2211b06a947c255130fbdea00bc3c" class="flex justify-between">
+    <input type="checkbox" id="section-33f83188d8a7fd8069f544f655566f1f" class="toggle"  />
+    <label for="section-33f83188d8a7fd8069f544f655566f1f" class="flex justify-between">
       <a role="button" class="">java</a>
     </label>
   
@@ -1185,8 +1205,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fb3f827690f0c1bd664db67a92929f52" class="toggle"  />
-    <label for="section-fb3f827690f0c1bd664db67a92929f52" class="flex justify-between">
+    <input type="checkbox" id="section-c05824c4a99438589e628882408e11f2" class="toggle"  />
+    <label for="section-c05824c4a99438589e628882408e11f2" class="flex justify-between">
       <a role="button" class="">应用框架</a>
     </label>
   
@@ -1201,8 +1221,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-587392c7c45ae1c4da4ea615ec7f0634" class="toggle"  />
-    <label for="section-587392c7c45ae1c4da4ea615ec7f0634" class="flex justify-between">
+    <input type="checkbox" id="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="toggle"  />
+    <label for="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="flex justify-between">
       <a role="button" class="">gRPC</a>
     </label>
   
@@ -1253,8 +1273,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1c652322eec5d5f6b80fca345979ae18" class="toggle"  />
-    <label for="section-1c652322eec5d5f6b80fca345979ae18" class="flex justify-between">
+    <input type="checkbox" id="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="toggle"  />
+    <label for="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="flex justify-between">
       <a role="button" class="">设计模式</a>
     </label>
   
@@ -1287,8 +1307,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="toggle"  />
-    <label for="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="flex justify-between">
+    <input type="checkbox" id="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="toggle"  />
+    <label for="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="flex justify-between">
       <a role="button" class="">消息中间件</a>
     </label>
   
@@ -1378,8 +1398,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-592e3c4a3c4d07f73224af75385d9ef5" class="toggle"  />
-    <label for="section-592e3c4a3c4d07f73224af75385d9ef5" class="flex justify-between">
+    <input type="checkbox" id="section-2b24b99110bd709de7fcbd7ee357ba50" class="toggle"  />
+    <label for="section-2b24b99110bd709de7fcbd7ee357ba50" class="flex justify-between">
       <a role="button" class="">云原生</a>
     </label>
   
@@ -1451,8 +1471,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-0a244151e57cf93152c22fb180e3c337" class="toggle"  />
-    <label for="section-0a244151e57cf93152c22fb180e3c337" class="flex justify-between">
+    <input type="checkbox" id="section-4d26136cde0ebbb17540fcf558a29102" class="toggle"  />
+    <label for="section-4d26136cde0ebbb17540fcf558a29102" class="flex justify-between">
       <a role="button" class="">数据库</a>
     </label>
   
@@ -1467,8 +1487,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5743d422546d9ab3986588e18d5e3ad4" class="toggle"  />
-    <label for="section-5743d422546d9ab3986588e18d5e3ad4" class="flex justify-between">
+    <input type="checkbox" id="section-a30be8a8d56175d67df8700595adbfee" class="toggle"  />
+    <label for="section-a30be8a8d56175d67df8700595adbfee" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -1592,8 +1612,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-92687266628f975c50a36e588bcd92df" class="toggle"  />
-    <label for="section-92687266628f975c50a36e588bcd92df" class="flex justify-between">
+    <input type="checkbox" id="section-6a9609b454f4b441f4018078b46437ea" class="toggle"  />
+    <label for="section-6a9609b454f4b441f4018078b46437ea" class="flex justify-between">
       <a role="button" class="">Redis</a>
     </label>
   
@@ -1639,8 +1659,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-500d0439cb719d1250ee28df8179759c" class="toggle"  />
-    <label for="section-500d0439cb719d1250ee28df8179759c" class="flex justify-between">
+    <input type="checkbox" id="section-62c7686d6a5a433b71db461b2755de0b" class="toggle"  />
+    <label for="section-62c7686d6a5a433b71db461b2755de0b" class="flex justify-between">
       <a role="button" class="">ElasticSearch</a>
     </label>
   
@@ -1678,8 +1698,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="toggle"  />
-    <label for="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="flex justify-between">
+    <input type="checkbox" id="section-da933d7b2245422d949b224e99b72236" class="toggle"  />
+    <label for="section-da933d7b2245422d949b224e99b72236" class="flex justify-between">
       <a role="button" class="">大数据</a>
     </label>
   
@@ -1712,8 +1732,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-d94d98ae724428f34f2a0587e52dd96c" class="toggle"  />
-    <label for="section-d94d98ae724428f34f2a0587e52dd96c" class="flex justify-between">
+    <input type="checkbox" id="section-6903eba3bb5c4122fea048cd9fcb7298" class="toggle"  />
+    <label for="section-6903eba3bb5c4122fea048cd9fcb7298" class="flex justify-between">
       <a role="button" class="">微服务</a>
     </label>
   
@@ -1728,8 +1748,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bfd46b2f9bd0e36ee3189e636de386fc" class="toggle"  />
-    <label for="section-bfd46b2f9bd0e36ee3189e636de386fc" class="flex justify-between">
+    <input type="checkbox" id="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="toggle"  />
+    <label for="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="flex justify-between">
       <a role="button" class="">微服务开发</a>
     </label>
   
@@ -1793,8 +1813,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-f333c9def04102358b545028113318cb" class="toggle"  />
-    <label for="section-f333c9def04102358b545028113318cb" class="flex justify-between">
+    <input type="checkbox" id="section-e7761d46b79d2acb96495fa2388a48b4" class="toggle"  />
+    <label for="section-e7761d46b79d2acb96495fa2388a48b4" class="flex justify-between">
       <a role="button" class="">测试</a>
     </label>
   
@@ -1840,8 +1860,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fd2a4e7f9ddea45452efb530b97de696" class="toggle"  />
-    <label for="section-fd2a4e7f9ddea45452efb530b97de696" class="flex justify-between">
+    <input type="checkbox" id="section-7d3ff6f9556f65687de7da5c588a6a45" class="toggle"  />
+    <label for="section-7d3ff6f9556f65687de7da5c588a6a45" class="flex justify-between">
       <a role="button" class="">其它</a>
     </label>
   
@@ -1926,14 +1946,14 @@ https://github.com/alex-shpak/hugo-book
         
   <div class="flex align-center justify-between">
   <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+    <img src="/svg/menu.svg" class="book-icon" alt="菜单" />
   </label>
 
   <strong>Linux系统</strong>
 
   <label for="toc-control">
     
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    <img src="/svg/toc.svg" class="book-icon" alt="目录" />
     
   </label>
 </div>

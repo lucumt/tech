@@ -4,27 +4,74 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="采用Golang生成Web Server无需额外处理相关的静态文件等引用，会减少代码量和维护工作量
-1package main 2 3import ( 4	&#34;encoding/json&#34; 5	&#34;io/ioutil&#34; 6	&#34;log&#34; 7	&#34;net/http&#34; 8	&#34;os&#34; 9	&#34;strconv&#34; 10) 11 12type ConfigData struct { 13	Info string `json:&#34;info&#34;` 14	File string `json:&#34;file&#34;` 15	Port int `json:&#34;port&#34;` 16} 17 18func parseConfigFile() ConfigData { 19	jsonFile, err := os.Open(&#34;config.json&#34;) 20	if err != nil { 21	log.Println(err) 22	} 23	log.Println(&#34;Successfully Opened config.json&#34;) 24 25	defer jsonFile.Close() 26 27	byteValue, _ := ioutil.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://tech.lucumt.info/docs/code/block/golang-web-server/">
-  <meta property="og:site_name" content="个人笔记">
-  <meta property="og:title" content="利用Go生成简易的Web Server">
-  <meta property="og:description" content="采用Golang生成Web Server无需额外处理相关的静态文件等引用，会减少代码量和维护工作量
-1package main 2 3import ( 4	&#34;encoding/json&#34; 5	&#34;io/ioutil&#34; 6	&#34;log&#34; 7	&#34;net/http&#34; 8	&#34;os&#34; 9	&#34;strconv&#34; 10) 11 12type ConfigData struct { 13	Info string `json:&#34;info&#34;` 14	File string `json:&#34;file&#34;` 15	Port int `json:&#34;port&#34;` 16} 17 18func parseConfigFile() ConfigData { 19	jsonFile, err := os.Open(&#34;config.json&#34;) 20	if err != nil { 21	log.Println(err) 22	} 23	log.Println(&#34;Successfully Opened config.json&#34;) 24 25	defer jsonFile.Close() 26 27	byteValue, _ := ioutil.">
-  <meta property="og:locale" content="zh_cn">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="docs">
+ 1package main
+ 2
+ 3import (
+ 4	&#34;encoding/json&#34;
+ 5	&#34;io/ioutil&#34;
+ 6	&#34;log&#34;
+ 7	&#34;net/http&#34;
+ 8	&#34;os&#34;
+ 9	&#34;strconv&#34;
+10)
+11
+12type ConfigData struct {
+13	Info string `json:&#34;info&#34;`
+14	File string `json:&#34;file&#34;`
+15	Port int    `json:&#34;port&#34;`
+16}
+17
+18func parseConfigFile() ConfigData {
+19	jsonFile, err := os.Open(&#34;config.json&#34;)
+20	if err != nil {
+21		log.Println(err)
+22	}
+23	log.Println(&#34;Successfully Opened config.json&#34;)
+24
+25	defer jsonFile.Close()
+26
+27	byteValue, _ := ioutil.ReadAll(jsonFile)
+28
+29	var config ConfigData
+30	err = json.Unmarshal(byteValue, &amp;config)
+31	if err != nil {
+32		log.Fatal(err)
+33	}
+34	return config
+35}
+36
+37func main() {
+38	var config = parseConfigFile()
+39	log.Println(&#34;port: &#34; &#43; strconv.Itoa(config.Port))
+40	log.Println(&#34;file: &#34; &#43; config.File)
+41	log.Println(config.Info)
+42	log.Println(&#34;可通过 http://127.0.0.1:&#34; &#43; strconv.Itoa(config.Port) &#43; &#34; 访问此系统&#34;)
+43
+44	http.Handle(&#34;/&#34;, http.FileServer(http.Dir(config.File)))
+45	http.ListenAndServe(&#34;:&#34;&#43;strconv.Itoa(config.Port), nil)
+46}
+">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b21">
+<meta name="color-scheme" content="light dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><meta property="og:url" content="https://tech.lucumt.info/docs/code/block/golang-web-server/">
+	<meta property="og:site_name" content="个人笔记">
+	<meta property="og:title" content="利用Go生成简易的Web Server">
+	<meta property="og:description" content="采用Golang生成Web Server无需额外处理相关的静态文件等引用，会减少代码量和维护工作量
+1package main 2 3import ( 4	&#34;encoding/json&#34; 5	&#34;io/ioutil&#34; 6	&#34;log&#34; 7	&#34;net/http&#34; 8	&#34;os&#34; 9	&#34;strconv&#34; 10) 11 12type ConfigData struct { 13	Info string `json:&#34;info&#34;` 14	File string `json:&#34;file&#34;` 15	Port int `json:&#34;port&#34;` 16} 17 18func parseConfigFile() ConfigData { 19	jsonFile, err := os.Open(&#34;config.json&#34;) 20	if err != nil { 21	log.Println(err) 22	} 23	log.Println(&#34;Successfully Opened config.json&#34;) 24 25	defer jsonFile.Close() 26 27	byteValue, _ := ioutil.ReadAll(jsonFile) 28 29	var config ConfigData 30	err = json.Unmarshal(byteValue, &amp;config) 31	if err != nil { 32	log.Fatal(err) 33	} 34	return config 35} 36 37func main() { 38	var config = parseConfigFile() 39	log.Println(&#34;port: &#34; &#43; strconv.Itoa(config.Port)) 40	log.Println(&#34;file: &#34; &#43; config.File) 41	log.Println(config.Info) 42	log.Println(&#34;可通过 http://127.0.0.1:&#34; &#43; strconv.Itoa(config.Port) &#43; &#34; 访问此系统&#34;) 43 44	http.Handle(&#34;/&#34;, http.FileServer(http.Dir(config.File))) 45	http.ListenAndServe(&#34;:&#34;&#43;strconv.Itoa(config.Port), nil) 46}">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="docs">
 <title>利用Go生成简易的Web Server | 个人笔记</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/code/block/golang-web-server/">
-<link rel="stylesheet" href="/book.min.b3ccae268f9c38a56a5e1cbf66c98d5332f11265d451c193c90d21d18270625f.css" integrity="sha256-s8yuJo&#43;cOKVqXhy/ZsmNUzLxEmXUUcGTyQ0h0YJwYl8=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.07b455f3b469fc1012dfeaac5d4a4f0977be51ae403a45ca12bb3f354717082a.css" integrity="sha256-B7RV87Rp/BAS3&#43;qsXUpPCXe&#43;Ua5AOkXKErs/NUcXCCo=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/en.search.min.b398cd9d1d1ca53a62f350bd95123765cabdf63a08a069c34d8af34e5df05f37.js" integrity="sha256-s5jNnR0cpTpi81C9lRI3Zcq99joIoGnDTYrzTl3wXzc=" crossorigin="anonymous"></script>
-
-  
-
+  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
 <!--
 Made with Book Theme
 https://github.com/alex-shpak/hugo-book
@@ -40,13 +87,32 @@ https://github.com/alex-shpak/hugo-book
         
   <nav>
 <h2 class="book-brand">
-  <a class="flex align-center" href="/"><span>个人笔记</span>
+  <a class="flex align-center" href="/">
+    <svg class="book-brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="brandPlate" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-plate-a" offset="0"/>
+          <stop class="brand-stop-plate-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandBorder" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-border-a" offset="0"/>
+          <stop class="brand-stop-border-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandInk" x1="11" y1="26" x2="29" y2="13" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-ink-a" offset="0"/>
+          <stop class="brand-stop-ink-b" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
+      <path d="M12.5 14.5h15M12.5 20h11.5M12.5 25.5h7" fill="none" stroke="url(#brandInk)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="brand-dot" cx="27.2" cy="25.5" r="1.9"/>
+    </svg><span>个人笔记</span>
   </a>
 </h2>
 
 
 <div class="book-search hidden">
-  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
   <div class="book-search-spinner hidden"></div>
   <ul id="book-search-results"></ul>
 </div>
@@ -77,8 +143,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bf811b2740dc219e21d86019d2c3653d" class="toggle"  />
-    <label for="section-bf811b2740dc219e21d86019d2c3653d" class="flex justify-between">
+    <input type="checkbox" id="section-28462b672dbc73ca514dabe4b73173d5" class="toggle"  />
+    <label for="section-28462b672dbc73ca514dabe4b73173d5" class="flex justify-between">
       <a role="button" class="">AI</a>
     </label>
   
@@ -163,8 +229,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-52a19f941dcfe66de6ed1cd418a84103" class="toggle"  />
-    <label for="section-52a19f941dcfe66de6ed1cd418a84103" class="flex justify-between">
+    <input type="checkbox" id="section-d0bb97656311d8b1fc47e2bbe273d440" class="toggle"  />
+    <label for="section-d0bb97656311d8b1fc47e2bbe273d440" class="flex justify-between">
       <a href="/docs/linux/" class="">Linux</a>
     </label>
   
@@ -179,8 +245,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a7afcaf46e150f46a978893f31be4a48" class="toggle"  />
-    <label for="section-a7afcaf46e150f46a978893f31be4a48" class="flex justify-between">
+    <input type="checkbox" id="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="toggle"  />
+    <label for="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="flex justify-between">
       <a role="button" class="">Linux系统</a>
     </label>
   
@@ -244,8 +310,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-cba71af17e8e2d095fdfaf1ec847ef89" class="toggle"  />
-    <label for="section-cba71af17e8e2d095fdfaf1ec847ef89" class="flex justify-between">
+    <input type="checkbox" id="section-e56dc476bfb7b9802c122751c86af811" class="toggle"  />
+    <label for="section-e56dc476bfb7b9802c122751c86af811" class="flex justify-between">
       <a role="button" class="">算法</a>
     </label>
   
@@ -304,8 +370,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5d396b9ad5f816a37baf43734deffc7c" class="toggle"  />
-    <label for="section-5d396b9ad5f816a37baf43734deffc7c" class="flex justify-between">
+    <input type="checkbox" id="section-072b235123cc9a7207da0f7eeef71379" class="toggle"  />
+    <label for="section-072b235123cc9a7207da0f7eeef71379" class="flex justify-between">
       <a role="button" class="">网络</a>
     </label>
   
@@ -320,8 +386,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-6dc6641999616ff5956127a7d7fee321" class="toggle"  />
-    <label for="section-6dc6641999616ff5956127a7d7fee321" class="flex justify-between">
+    <input type="checkbox" id="section-6af5723bd09e7504b2f5a19f43a1aa30" class="toggle"  />
+    <label for="section-6af5723bd09e7504b2f5a19f43a1aa30" class="flex justify-between">
       <a role="button" class="">网络安全</a>
     </label>
   
@@ -336,7 +402,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
+    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
   
 
         </li>
@@ -349,7 +415,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
+    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
   
 
         </li>
@@ -515,8 +581,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-2c49013a399c9c118baaabbde9c86f47" class="toggle"  />
-    <label for="section-2c49013a399c9c118baaabbde9c86f47" class="flex justify-between">
+    <input type="checkbox" id="section-14a4e0f1171431fd63d2fe06ce32437d" class="toggle"  />
+    <label for="section-14a4e0f1171431fd63d2fe06ce32437d" class="flex justify-between">
       <a role="button" class="">安全</a>
     </label>
   
@@ -627,8 +693,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-87454da32634ac3c44203f52e01458ea" class="toggle"  />
-    <label for="section-87454da32634ac3c44203f52e01458ea" class="flex justify-between">
+    <input type="checkbox" id="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="toggle"  />
+    <label for="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="flex justify-between">
       <a role="button" class="">运维</a>
     </label>
   
@@ -700,8 +766,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-28a50411accaecc16bc0763b9c190330" class="toggle"  />
-    <label for="section-28a50411accaecc16bc0763b9c190330" class="flex justify-between">
+    <input type="checkbox" id="section-5b5ac6e1978ac91412e4f77a2aae133e" class="toggle"  />
+    <label for="section-5b5ac6e1978ac91412e4f77a2aae133e" class="flex justify-between">
       <a role="button" class="">工具</a>
     </label>
   
@@ -716,8 +782,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="toggle"  />
-    <label for="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="flex justify-between">
+    <input type="checkbox" id="section-910ad3d96eabe60cde139ddcb303453a" class="toggle"  />
+    <label for="section-910ad3d96eabe60cde139ddcb303453a" class="flex justify-between">
       <a role="button" class="">Git</a>
     </label>
   
@@ -781,8 +847,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-b0b4a016bddda14181aeb79f92565d38" class="toggle" checked />
-    <label for="section-b0b4a016bddda14181aeb79f92565d38" class="flex justify-between">
+    <input type="checkbox" id="section-40d11d0d8de3a02afd9e3b22638208aa" class="toggle" checked />
+    <label for="section-40d11d0d8de3a02afd9e3b22638208aa" class="flex justify-between">
       <a role="button" class="">编程</a>
     </label>
   
@@ -797,8 +863,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-568f71b95ca56c34a1f8e3361712f1c0" class="toggle"  />
-    <label for="section-568f71b95ca56c34a1f8e3361712f1c0" class="flex justify-between">
+    <input type="checkbox" id="section-785e618368675c541bf8689cfd8bbef8" class="toggle"  />
+    <label for="section-785e618368675c541bf8689cfd8bbef8" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -974,8 +1040,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-355a174475df5241187c1a79bd3c62e8" class="toggle"  />
-    <label for="section-355a174475df5241187c1a79bd3c62e8" class="flex justify-between">
+    <input type="checkbox" id="section-555fe8277865e0849460f7a5582711d4" class="toggle"  />
+    <label for="section-555fe8277865e0849460f7a5582711d4" class="flex justify-between">
       <a href="/docs/code/front/" class="">前端</a>
     </label>
   
@@ -1021,8 +1087,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a492e0e982492102fba29e206d0fb4b6" class="toggle" checked />
-    <label for="section-a492e0e982492102fba29e206d0fb4b6" class="flex justify-between">
+    <input type="checkbox" id="section-d670e2cb7dfff03b269820addd51944c" class="toggle" checked />
+    <label for="section-d670e2cb7dfff03b269820addd51944c" class="flex justify-between">
       <a role="button" class="">代码块</a>
     </label>
   
@@ -1133,8 +1199,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-696d705a2b46c69b305b09d50c7e21e8" class="toggle"  />
-    <label for="section-696d705a2b46c69b305b09d50c7e21e8" class="flex justify-between">
+    <input type="checkbox" id="section-883fefb74b28015c0e967d3af06d66ad" class="toggle"  />
+    <label for="section-883fefb74b28015c0e967d3af06d66ad" class="flex justify-between">
       <a role="button" class="">编程语言</a>
     </label>
   
@@ -1149,8 +1215,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-60c2211b06a947c255130fbdea00bc3c" class="toggle"  />
-    <label for="section-60c2211b06a947c255130fbdea00bc3c" class="flex justify-between">
+    <input type="checkbox" id="section-33f83188d8a7fd8069f544f655566f1f" class="toggle"  />
+    <label for="section-33f83188d8a7fd8069f544f655566f1f" class="flex justify-between">
       <a role="button" class="">java</a>
     </label>
   
@@ -1188,8 +1254,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fb3f827690f0c1bd664db67a92929f52" class="toggle"  />
-    <label for="section-fb3f827690f0c1bd664db67a92929f52" class="flex justify-between">
+    <input type="checkbox" id="section-c05824c4a99438589e628882408e11f2" class="toggle"  />
+    <label for="section-c05824c4a99438589e628882408e11f2" class="flex justify-between">
       <a role="button" class="">应用框架</a>
     </label>
   
@@ -1204,8 +1270,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-587392c7c45ae1c4da4ea615ec7f0634" class="toggle"  />
-    <label for="section-587392c7c45ae1c4da4ea615ec7f0634" class="flex justify-between">
+    <input type="checkbox" id="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="toggle"  />
+    <label for="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="flex justify-between">
       <a role="button" class="">gRPC</a>
     </label>
   
@@ -1256,8 +1322,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1c652322eec5d5f6b80fca345979ae18" class="toggle"  />
-    <label for="section-1c652322eec5d5f6b80fca345979ae18" class="flex justify-between">
+    <input type="checkbox" id="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="toggle"  />
+    <label for="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="flex justify-between">
       <a role="button" class="">设计模式</a>
     </label>
   
@@ -1290,8 +1356,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="toggle"  />
-    <label for="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="flex justify-between">
+    <input type="checkbox" id="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="toggle"  />
+    <label for="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="flex justify-between">
       <a role="button" class="">消息中间件</a>
     </label>
   
@@ -1381,8 +1447,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-592e3c4a3c4d07f73224af75385d9ef5" class="toggle"  />
-    <label for="section-592e3c4a3c4d07f73224af75385d9ef5" class="flex justify-between">
+    <input type="checkbox" id="section-2b24b99110bd709de7fcbd7ee357ba50" class="toggle"  />
+    <label for="section-2b24b99110bd709de7fcbd7ee357ba50" class="flex justify-between">
       <a role="button" class="">云原生</a>
     </label>
   
@@ -1454,8 +1520,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-0a244151e57cf93152c22fb180e3c337" class="toggle"  />
-    <label for="section-0a244151e57cf93152c22fb180e3c337" class="flex justify-between">
+    <input type="checkbox" id="section-4d26136cde0ebbb17540fcf558a29102" class="toggle"  />
+    <label for="section-4d26136cde0ebbb17540fcf558a29102" class="flex justify-between">
       <a role="button" class="">数据库</a>
     </label>
   
@@ -1470,8 +1536,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5743d422546d9ab3986588e18d5e3ad4" class="toggle"  />
-    <label for="section-5743d422546d9ab3986588e18d5e3ad4" class="flex justify-between">
+    <input type="checkbox" id="section-a30be8a8d56175d67df8700595adbfee" class="toggle"  />
+    <label for="section-a30be8a8d56175d67df8700595adbfee" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -1595,8 +1661,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-92687266628f975c50a36e588bcd92df" class="toggle"  />
-    <label for="section-92687266628f975c50a36e588bcd92df" class="flex justify-between">
+    <input type="checkbox" id="section-6a9609b454f4b441f4018078b46437ea" class="toggle"  />
+    <label for="section-6a9609b454f4b441f4018078b46437ea" class="flex justify-between">
       <a role="button" class="">Redis</a>
     </label>
   
@@ -1642,8 +1708,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-500d0439cb719d1250ee28df8179759c" class="toggle"  />
-    <label for="section-500d0439cb719d1250ee28df8179759c" class="flex justify-between">
+    <input type="checkbox" id="section-62c7686d6a5a433b71db461b2755de0b" class="toggle"  />
+    <label for="section-62c7686d6a5a433b71db461b2755de0b" class="flex justify-between">
       <a role="button" class="">ElasticSearch</a>
     </label>
   
@@ -1681,8 +1747,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="toggle"  />
-    <label for="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="flex justify-between">
+    <input type="checkbox" id="section-da933d7b2245422d949b224e99b72236" class="toggle"  />
+    <label for="section-da933d7b2245422d949b224e99b72236" class="flex justify-between">
       <a role="button" class="">大数据</a>
     </label>
   
@@ -1715,8 +1781,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-d94d98ae724428f34f2a0587e52dd96c" class="toggle"  />
-    <label for="section-d94d98ae724428f34f2a0587e52dd96c" class="flex justify-between">
+    <input type="checkbox" id="section-6903eba3bb5c4122fea048cd9fcb7298" class="toggle"  />
+    <label for="section-6903eba3bb5c4122fea048cd9fcb7298" class="flex justify-between">
       <a role="button" class="">微服务</a>
     </label>
   
@@ -1731,8 +1797,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bfd46b2f9bd0e36ee3189e636de386fc" class="toggle"  />
-    <label for="section-bfd46b2f9bd0e36ee3189e636de386fc" class="flex justify-between">
+    <input type="checkbox" id="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="toggle"  />
+    <label for="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="flex justify-between">
       <a role="button" class="">微服务开发</a>
     </label>
   
@@ -1796,8 +1862,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-f333c9def04102358b545028113318cb" class="toggle"  />
-    <label for="section-f333c9def04102358b545028113318cb" class="flex justify-between">
+    <input type="checkbox" id="section-e7761d46b79d2acb96495fa2388a48b4" class="toggle"  />
+    <label for="section-e7761d46b79d2acb96495fa2388a48b4" class="flex justify-between">
       <a role="button" class="">测试</a>
     </label>
   
@@ -1843,8 +1909,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fd2a4e7f9ddea45452efb530b97de696" class="toggle"  />
-    <label for="section-fd2a4e7f9ddea45452efb530b97de696" class="flex justify-between">
+    <input type="checkbox" id="section-7d3ff6f9556f65687de7da5c588a6a45" class="toggle"  />
+    <label for="section-7d3ff6f9556f65687de7da5c588a6a45" class="flex justify-between">
       <a role="button" class="">其它</a>
     </label>
   
@@ -1929,14 +1995,14 @@ https://github.com/alex-shpak/hugo-book
         
   <div class="flex align-center justify-between">
   <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+    <img src="/svg/menu.svg" class="book-icon" alt="菜单" />
   </label>
 
   <strong>利用Go生成简易的Web Server</strong>
 
   <label for="toc-control">
     
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    <img src="/svg/toc.svg" class="book-icon" alt="目录" />
     
   </label>
 </div>
@@ -1958,53 +2024,53 @@ https://github.com/alex-shpak/hugo-book
       
       
   <article class="markdown book-article"><p>采用<code>Golang</code>生成Web Server无需额外处理相关的静态文件等引用，会减少代码量和维护工作量</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#eed;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#8b008b;font-weight:bold">package</span> main
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#8b008b;font-weight:bold">import</span> (
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>	<span style="color:#cd5555">&#34;encoding/json&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>	<span style="color:#cd5555">&#34;io/ioutil&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>	<span style="color:#cd5555">&#34;log&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>	<span style="color:#cd5555">&#34;net/http&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>	<span style="color:#cd5555">&#34;os&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>	<span style="color:#cd5555">&#34;strconv&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span><span style="color:#8b008b;font-weight:bold">type</span> ConfigData <span style="color:#8b008b;font-weight:bold">struct</span> {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>	Info <span style="color:#00688b;font-weight:bold">string</span> <span style="color:#cd5555">`json:&#34;info&#34;`</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	File <span style="color:#00688b;font-weight:bold">string</span> <span style="color:#cd5555">`json:&#34;file&#34;`</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>	Port <span style="color:#00688b;font-weight:bold">int</span>    <span style="color:#cd5555">`json:&#34;port&#34;`</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span><span style="color:#8b008b;font-weight:bold">func</span> <span style="color:#008b45">parseConfigFile</span>() ConfigData {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>	jsonFile, err := os.<span style="color:#008b45">Open</span>(<span style="color:#cd5555">&#34;config.json&#34;</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>	<span style="color:#8b008b;font-weight:bold">if</span> err != <span style="color:#8b008b;font-weight:bold">nil</span> {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>		log.<span style="color:#008b45">Println</span>(err)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>	log.<span style="color:#008b45">Println</span>(<span style="color:#cd5555">&#34;Successfully Opened config.json&#34;</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>	<span style="color:#8b008b;font-weight:bold">defer</span> jsonFile.<span style="color:#008b45">Close</span>()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>	byteValue, _ := ioutil.<span style="color:#008b45">ReadAll</span>(jsonFile)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>	<span style="color:#8b008b;font-weight:bold">var</span> config ConfigData
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>	err = json.<span style="color:#008b45">Unmarshal</span>(byteValue, &amp;config)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>	<span style="color:#8b008b;font-weight:bold">if</span> err != <span style="color:#8b008b;font-weight:bold">nil</span> {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>		log.<span style="color:#008b45">Fatal</span>(err)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>	}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>	<span style="color:#8b008b;font-weight:bold">return</span> config
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span><span style="color:#8b008b;font-weight:bold">func</span> <span style="color:#008b45">main</span>() {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>	<span style="color:#8b008b;font-weight:bold">var</span> config = <span style="color:#008b45">parseConfigFile</span>()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>	log.<span style="color:#008b45">Println</span>(<span style="color:#cd5555">&#34;port: &#34;</span> + strconv.<span style="color:#008b45">Itoa</span>(config.Port))
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>	log.<span style="color:#008b45">Println</span>(<span style="color:#cd5555">&#34;file: &#34;</span> + config.File)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>	log.<span style="color:#008b45">Println</span>(config.Info)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span>	log.<span style="color:#008b45">Println</span>(<span style="color:#cd5555">&#34;可通过 http://127.0.0.1:&#34;</span> + strconv.<span style="color:#008b45">Itoa</span>(config.Port) + <span style="color:#cd5555">&#34; 访问此系统&#34;</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span>	http.<span style="color:#008b45">Handle</span>(<span style="color:#cd5555">&#34;/&#34;</span>, http.<span style="color:#008b45">FileServer</span>(http.<span style="color:#008b45">Dir</span>(config.File)))
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45</span><span>	http.<span style="color:#008b45">ListenAndServe</span>(<span style="color:#cd5555">&#34;:&#34;</span>+strconv.<span style="color:#008b45">Itoa</span>(config.Port), <span style="color:#8b008b;font-weight:bold">nil</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46</span><span>}
-</span></span></code></pre></div></article>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="w">	</span><span class="s">&#34;encoding/json&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="w">	</span><span class="s">&#34;io/ioutil&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="w">	</span><span class="s">&#34;log&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="w">	</span><span class="s">&#34;net/http&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="w">	</span><span class="s">&#34;os&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="w">	</span><span class="s">&#34;strconv&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">ConfigData</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="w">	</span><span class="nx">Info</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="s">`json:&#34;info&#34;`</span><span class="w">
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="w">	</span><span class="nx">File</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="s">`json:&#34;file&#34;`</span><span class="w">
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="w">	</span><span class="nx">Port</span><span class="w"> </span><span class="kt">int</span><span class="w">    </span><span class="s">`json:&#34;port&#34;`</span><span class="w">
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">parseConfigFile</span><span class="p">()</span><span class="w"> </span><span class="nx">ConfigData</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="w">	</span><span class="nx">jsonFile</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nf">Open</span><span class="p">(</span><span class="s">&#34;config.json&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">20</span><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">22</span><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln">23</span><span class="cl"><span class="w">	</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="s">&#34;Successfully Opened config.json&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">24</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">jsonFile</span><span class="p">.</span><span class="nf">Close</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="ln">26</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">27</span><span class="cl"><span class="w">	</span><span class="nx">byteValue</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ioutil</span><span class="p">.</span><span class="nf">ReadAll</span><span class="p">(</span><span class="nx">jsonFile</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">28</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">29</span><span class="cl"><span class="w">	</span><span class="kd">var</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="nx">ConfigData</span><span class="w">
+</span></span></span><span class="line"><span class="ln">30</span><span class="cl"><span class="w">	</span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">json</span><span class="p">.</span><span class="nf">Unmarshal</span><span class="p">(</span><span class="nx">byteValue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">config</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">31</span><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">32</span><span class="cl"><span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nf">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">33</span><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln">34</span><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">config</span><span class="w">
+</span></span></span><span class="line"><span class="ln">35</span><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln">36</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="w">	</span><span class="kd">var</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">parseConfigFile</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="ln">39</span><span class="cl"><span class="w">	</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="s">&#34;port: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">strconv</span><span class="p">.</span><span class="nf">Itoa</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">Port</span><span class="p">))</span><span class="w">
+</span></span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="w">	</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="s">&#34;file: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">File</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">41</span><span class="cl"><span class="w">	</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">Info</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">42</span><span class="cl"><span class="w">	</span><span class="nx">log</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="s">&#34;可通过 http://127.0.0.1:&#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">strconv</span><span class="p">.</span><span class="nf">Itoa</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">Port</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&#34; 访问此系统&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">43</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">44</span><span class="cl"><span class="w">	</span><span class="nx">http</span><span class="p">.</span><span class="nf">Handle</span><span class="p">(</span><span class="s">&#34;/&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nf">FileServer</span><span class="p">(</span><span class="nx">http</span><span class="p">.</span><span class="nf">Dir</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">File</span><span class="p">)))</span><span class="w">
+</span></span></span><span class="line"><span class="ln">45</span><span class="cl"><span class="w">	</span><span class="nx">http</span><span class="p">.</span><span class="nf">ListenAndServe</span><span class="p">(</span><span class="s">&#34;:&#34;</span><span class="o">+</span><span class="nx">strconv</span><span class="p">.</span><span class="nf">Itoa</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">Port</span><span class="p">),</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">46</span><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div></article>
  
       
 

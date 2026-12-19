@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>测试 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/test/</link>
-    <description>Recent content in 测试 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/test/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>测试方法对比</title>
-      <link>https://tech.lucumt.info/docs/test/test-method-compare/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/test/test-method-compare/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>9中API测试方式</title>
-      <link>https://tech.lucumt.info/docs/test/9-types-api-testing/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/test/9-types-api-testing/</guid>
-      <description>Explaining 9 types of API testing.&#xA;🔹 Smoke Testing This is done after API development is complete. Simply validate if the APIs are working and nothing breaks.&#xA;🔹 Functional Testing This creates a test plan based on the functional requirements and compares the results with the expected results.&#xA;🔹 Integration Testing This test combines several API calls to perform end-to-end tests. The intra-service communications and data transmissions are tested.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>测试 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/test/</link>
+		<description>Recent content in 测试 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/test/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>测试方法对比</title>
+				<link>https://tech.lucumt.info/docs/test/test-method-compare/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/test/test-method-compare/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/test/test-method-compare.jfif&#34; alt=&#34;测试方法对比&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>9中API测试方式</title>
+				<link>https://tech.lucumt.info/docs/test/9-types-api-testing/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/test/9-types-api-testing/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/test/9-types-api-testing.gif&#34; alt=&#34;9种API测试方式&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Explaining 9 types of API testing.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Smoke Testing&#xA;This is done after API development is complete. Simply validate if the APIs are working and nothing breaks.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Functional Testing&#xA;This creates a test plan based on the functional requirements and compares the results with the expected results.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Integration Testing&#xA;This test combines several API calls to perform end-to-end tests. The intra-service communications and data transmissions are tested.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

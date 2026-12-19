@@ -34,29 +34,19 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/language-compare/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/cloud/cloud-tech-stack/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/code/framework/grpc/what-is-grpc/</loc>
+    <loc>https://tech.lucumt.info/docs/test/test-method-compare/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/algorithm/sorted-stack/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/bigdata/data-pipelines-overview/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/linux/system/linux-file-system/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/ai/what-is-an-ai-agent/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/test/test-method-compare/</loc>
+    <loc>https://tech.lucumt.info/docs/other/stop-the-war/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/monitor/fantastic-four-of-system-design/</loc>
+    <loc>https://tech.lucumt.info/docs/code/framework/grpc/what-is-grpc/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</loc>
+    <loc>https://tech.lucumt.info/docs/bigdata/data-pipelines-overview/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/microservice/develop/what-does-api-gateway-do/</loc>
   </url><url>
@@ -64,7 +54,17 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/tools/network-config/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/other/stop-the-war/</loc>
+    <loc>https://tech.lucumt.info/docs/linux/system/linux-file-system/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/monitor/fantastic-four-of-system-design/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/code/language/java/thread-lifecycle/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/cloud/cloud-tech-stack/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/ai/what-is-an-ai-agent/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/cloud/top-6-clould-message-patterns/</loc>
   </url><url>
@@ -90,23 +90,23 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/other/how-visa-make-money/</loc>
   </url><url>
+    <loc>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</loc>
+  </url><url>
     <loc>https://tech.lucumt.info/docs/code/front/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/front/fronted-performance-cheatsheet/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</loc>
+    <loc>https://tech.lucumt.info/docs/db/theory/how-does-search-engine-work/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/network/what-is-osi-model/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/microservice/develop/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/microservice/develop/microservice-best-practices/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/db/theory/how-does-search-engine-work/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/linux/system/linux-file-permissions/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/algorithm/12-algorithms-for-system-design-interviews/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/network/what-is-osi-model/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/ai/top-20-ai-concepts/</loc>
   </url><url>
@@ -116,9 +116,9 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/es/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/network/security/https-handshake/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/network/security/https-under-the-hood/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/network/security/https-handshake/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/linux/system/linux-boot-process-explained/</loc>
   </url><url>
@@ -126,29 +126,29 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/security/session-vs-jwt/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/cloud/cloud-cost-reduction-techniques/</loc>
+    <loc>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/block/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</loc>
+    <loc>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/algorithm/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/algorithm/big-o-notation-101/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/monitor/top-9-website-performance-metrics/</loc>
+    <loc>https://tech.lucumt.info/docs/code/block/python-generate-site-url/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/network/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</loc>
+    <loc>https://tech.lucumt.info/docs/monitor/top-9-website-performance-metrics/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/block/python-generate-site-url/</loc>
+    <loc>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/monitor/top-6-heartbeat-detection-mechanisms/</loc>
+    <loc>https://tech.lucumt.info/docs/cloud/cloud-cost-reduction-techniques/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/top-6-database-models/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/monitor/top-6-heartbeat-detection-mechanisms/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/network/security/how-https-works-1/</loc>
   </url><url>
@@ -180,29 +180,29 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/security/cross-site-scripting/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/framework/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/rest-api-vs-graphql/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/network/security/rodamap-for-learning-cyber-security/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/monitor/</loc>
+    <loc>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/choosing-the-right-database/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/block/golang-web-server/</loc>
+    <loc>https://tech.lucumt.info/docs/code/framework/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/monitor/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/tools/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/database-scaling-cheatsheet/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</loc>
+    <loc>https://tech.lucumt.info/docs/code/block/golang-web-server/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/code/theory/12-factor-app/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/pattern/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/code/theory/12-factor-app/</loc>
+    <loc>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/10-good-coding-principle/</loc>
   </url><url>
@@ -210,23 +210,23 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/sql-query-logical-order/</loc>
   </url><url>
+    <loc>https://tech.lucumt.info/docs/code/</loc>
+  </url><url>
     <loc>https://tech.lucumt.info/docs/code/block/convert-video-to-gif/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/mq/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/code/</loc>
-  </url><url>
-    <loc>https://tech.lucumt.info/docs/cloud/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/db/theory/a-cheatsheet-on-database-performance/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/15-system-design-core-concepts/</loc>
   </url><url>
+    <loc>https://tech.lucumt.info/docs/cloud/</loc>
+  </url><url>
     <loc>https://tech.lucumt.info/docs/network/security/how-ssh-works/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/db/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/encoding-vs-encryption-vs-tokenization/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/db/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/bigdata/</loc>
   </url><url>
@@ -234,9 +234,9 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/uml-class-diagrams/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/docs/microservice/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/network/network-protocol-dependencies/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/docs/microservice/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/code/theory/garbage-collection-101/</loc>
   </url><url>

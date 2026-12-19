@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>前端 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/code/front/</link>
-    <description>Recent content in 前端 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/code/front/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>JavaScript是如何执行的</title>
-      <link>https://tech.lucumt.info/docs/code/front/how-does-javascript-work/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/front/how-does-javascript-work/</guid>
-      <description>The cheat sheet below shows most important characteristics of Javascript.&#xA;🔹 Interpreted Language JavaScript code is executed by the browser or JavaScript engine rather than being compiled into machine language beforehand. This makes it highly portable across different platforms. Modern engines such as V8 utilize Just-In-Time (JIT) technology to compile code into directly executable machine code.&#xA;🔹 Function is First-Class Citizen In JavaScript, functions are treated as first-class citizens, meaning they can be stored in variables, passed as arguments to other functions, and returned from functions.</description>
-    </item>
-    <item>
-      <title>如何提高前端网站加载速度</title>
-      <link>https://tech.lucumt.info/docs/code/front/fronted-performance-cheatsheet/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/front/fronted-performance-cheatsheet/</guid>
-      <description>How to load your websites at lightning speed?&#xA;Check out these 8 tips to boost frontend performance:&#xA;Compression Compress files and minimize data size before transmission to reduce network load.&#xA;Selective Rendering/Windowing Display only visible elements to optimize rendering performance. For example, in a dynamic list, only render visible items.&#xA;Modular Architecture with Code Splitting Split a bigger application bundle into multiple smaller bundles for efficient loading.&#xA;Priority-Based Loading Prioritize essential resources and visible (or above-the-fold) content for a better user experience.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>前端 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/code/front/</link>
+		<description>Recent content in 前端 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/code/front/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>JavaScript是如何执行的</title>
+				<link>https://tech.lucumt.info/docs/code/front/how-does-javascript-work/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/front/how-does-javascript-work/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/front/how-does-javascript-work.gif&#34; alt=&#34;JavaScript是如何执行的&#34; title=&#34;JavaScript是如何执行的&#34;/&gt;&lt;/p&gt;&#xA;&lt;p&gt;The cheat sheet below shows most important characteristics of Javascript.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Interpreted Language&lt;br/&gt;&#xA;JavaScript code is executed by the browser or JavaScript engine rather than being compiled into machine language beforehand. This makes it highly portable across different platforms. Modern engines such as V8 utilize Just-In-Time (JIT) technology to compile code into directly executable machine code.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Function is First-Class Citizen&lt;br/&gt;&#xA;In JavaScript, functions are treated as first-class citizens, meaning they can be stored in variables, passed as arguments to other functions, and returned from functions.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>如何提高前端网站加载速度</title>
+				<link>https://tech.lucumt.info/docs/code/front/fronted-performance-cheatsheet/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/front/fronted-performance-cheatsheet/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/front/fronted-performance-cheatsheet.gif&#34; alt=&#34;如何提高前端网站加载速度&#34; title=&#34;如何提高前端网站加载速度&#34;/&gt;&lt;/p&gt;&#xA;&lt;p&gt;How to load your websites at lightning speed?&lt;/p&gt;&#xA;&lt;p&gt;Check out these 8 tips to boost frontend performance:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Compression&#xA;Compress files and minimize data size before transmission to reduce network load.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Selective Rendering/Windowing&#xA;Display only visible elements to optimize rendering performance. For example, in a dynamic list, only render visible items.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Modular Architecture with Code Splitting&#xA;Split a bigger application bundle into multiple smaller bundles for efficient loading.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Priority-Based Loading&#xA;Prioritize essential resources and visible (or above-the-fold) content for a better user experience.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Pre-loading&#xA;Fetch resources in advance before they are requested to improve loading speed.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Tree Shaking or Dead Code Removal&#xA;Optimize the final JS bundle by removing dead code that will never be used.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Pre-fetching&#xA;Proactively fetch or cache resources that are likely to be needed soon.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Dynamic Imports&#xA;Load code modules dynamically based on user actions to optimize the initial loading times.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
 </rss>

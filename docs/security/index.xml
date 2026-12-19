@@ -1,60 +1,64 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>安全 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/security/</link>
-    <description>Recent content in 安全 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/security/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>不同的身份管理方式</title>
-      <link>https://tech.lucumt.info/docs/security/identity-manage-types/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/identity-manage-types/</guid>
-      <description>When you login to a website, your identity needs to be managed. Here is how different solutions work:&#xA;- Session - The server stores your identity and gives the browser a session ID cookie. This allows the server to track login state. But cookies don&amp;rsquo;t work well across devices.&#xA;- Token - Your identity is encoded into a token sent to the browser. The browser sends this token on future requests for authentication.</description>
-    </item>
-    <item>
-      <title>不同认证方式的对比</title>
-      <link>https://tech.lucumt.info/docs/security/authentication-types-compare/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/authentication-types-compare/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Session和JWT的对比</title>
-      <link>https://tech.lucumt.info/docs/security/session-vs-jwt/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/session-vs-jwt/</guid>
-      <description>What’s the difference between Session-based authentication and JWTs?&#xA;Here’s a simple breakdown for both approaches:&#xA;Session-Based Authentication&#xA;In this approach, you store the session information in a database or session store and hand over a session ID to the user.&#xA;Think of it like a passenger getting just the Ticket ID of their flight while all other details are stored in the airline’s database.&#xA;Here’s how it works:&#xA;1 - The user makes a login request and the frontend app sends the request to the backend server.</description>
-    </item>
-    <item>
-      <title>Oauth2.0详解</title>
-      <link>https://tech.lucumt.info/docs/security/oauth-2.0-explained/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/oauth-2.0-explained/</guid>
-      <description>Oauth 2.0 Explained With Simple Terms.&#xA;OAuth 2.0 is a powerful and secure framework that allows different applications to securely interact with each other on behalf of users without sharing sensitive credentials.&#xA;The entities involved in OAuth are the User, the Server, and the Identity Provider (IDP).&#xA;What Can an OAuth Token Do?&#xA;When you use OAuth, you get an OAuth token that represents your identity and permissions. This token can do a few important things:</description>
-    </item>
-    <item>
-      <title>XSS攻击详解</title>
-      <link>https://tech.lucumt.info/docs/security/cross-site-scripting/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/cross-site-scripting/</guid>
-      <description>Everything You Need to Know About Cross-Site Scripting (XSS).&#xA;XSS, a prevalent vulnerability, occurs when malicious scripts are injected into web pages, often through input fields. Check out the diagram below for a deeper dive into how this vulnerability emerges when user input is improperly handled and subsequently returned to the client, leaving systems vulnerable to exploitation.&#xA;Understanding the distinction between Reflective and Stored XSS is crucial. Reflective XSS involves immediate execution of the injected script, while Stored XSS persists over time, posing long-term threats.</description>
-    </item>
-    <item>
-      <title>数字签名如何工作</title>
-      <link>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</guid>
-      <description>How Digital Signatures Work?&#xA;A digital signature is a specific kind of electronic signature to sign and secure electronically transmitted documents.&#xA;Digital signatures are similar to physical signatures since they are unique to every person. They identify the identity of the signer.&#xA;Here’s an example of the working process of a digital signature with Alice as the sender and John as the recipient:&#xA;Alice generates a cryptographic key pair consisting of a private key and a corresponding public key.</description>
-    </item>
-    <item>
-      <title>JWT无状态身份验证的关键</title>
-      <link>https://tech.lucumt.info/docs/security/jwt-101-key-to-stateless-authentication.gif/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/security/jwt-101-key-to-stateless-authentication.gif/</guid>
-      <description>JWT 101: Key to Stateless Authentication&#xA;JWT or JSON Web Tokens is an open standard for securely transmitting information between two parties. They are widely used for authentication and authorization.&#xA;A JWT consists of three main components:&#xA;1 - Header Every JWT carries a header specifying the algorithms for signing the JWT. It’s written in JSON format.&#xA;2 - Payload The payload consists of the claims and the user data. There are different types of claims such as registered, public, and private claims.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>安全 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/security/</link>
+		<description>Recent content in 安全 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/security/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>不同的身份管理方式</title>
+				<link>https://tech.lucumt.info/docs/security/identity-manage-types/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/identity-manage-types/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/identity-manage-types.gif&#34; alt=&#34;不同的身份管理方式&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;When you login to a website, your identity needs to be managed. Here is how different solutions work:&lt;/p&gt;&#xA;&lt;p&gt;- Session - The server stores your identity and gives the browser a session ID cookie. This allows the server to track login state. But cookies don&amp;rsquo;t work well across devices.&lt;/p&gt;&#xA;&lt;p&gt;- Token - Your identity is encoded into a token sent to the browser. The browser sends this token on future requests for authentication. No server session storage is required. But tokens need encryption/decryption.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>不同认证方式的对比</title>
+				<link>https://tech.lucumt.info/docs/security/authentication-types-compare/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/authentication-types-compare/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/authentication-types-compare.jfif&#34; alt=&#34;不同认证方式的对比&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Session和JWT的对比</title>
+				<link>https://tech.lucumt.info/docs/security/session-vs-jwt/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/session-vs-jwt/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/session-vs-jwt.gif&#34; alt=&#34;Session和JWT的对比&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;What’s the difference between Session-based authentication and JWTs?&lt;/p&gt;&#xA;&lt;p&gt;Here’s a simple breakdown for both approaches:&lt;/p&gt;&#xA;&lt;p&gt;Session-Based Authentication&lt;/p&gt;&#xA;&lt;p&gt;In this approach, you store the session information in a database or session store and hand over a session ID to the user.&lt;/p&gt;&#xA;&lt;p&gt;Think of it like a passenger getting just the Ticket ID of their flight while all other details are stored in the airline’s database.&lt;/p&gt;&#xA;&lt;p&gt;Here’s how it works:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Oauth2.0详解</title>
+				<link>https://tech.lucumt.info/docs/security/oauth-2.0-explained/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/oauth-2.0-explained/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/oauth-2.0-explained.jfif&#34; alt=&#34;Oauth2.0详解&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Oauth 2.0 Explained With Simple Terms.&lt;/p&gt;&#xA;&lt;p&gt;OAuth 2.0 is a powerful and secure framework that allows different applications to securely interact with each other on behalf of users without sharing sensitive credentials.&lt;/p&gt;&#xA;&lt;p&gt;The entities involved in OAuth are the User, the Server, and the Identity Provider (IDP).&lt;/p&gt;&#xA;&lt;p&gt;What Can an OAuth Token Do?&lt;/p&gt;&#xA;&lt;p&gt;When you use OAuth, you get an OAuth token that represents your identity and permissions. This token can do a few important things:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>XSS攻击详解</title>
+				<link>https://tech.lucumt.info/docs/security/cross-site-scripting/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/cross-site-scripting/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/cross-site-scripting.jfif&#34; alt=&#34;XSS攻击详解&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Everything You Need to Know About Cross-Site Scripting (XSS).&lt;/p&gt;&#xA;&lt;p&gt;XSS, a prevalent vulnerability, occurs when malicious scripts are injected into web pages, often through input fields. Check out the diagram below for a deeper dive into how this vulnerability emerges when user input is improperly handled and subsequently returned to the client, leaving systems vulnerable to exploitation.&lt;/p&gt;&#xA;&lt;p&gt;Understanding the distinction between Reflective and Stored XSS is crucial. Reflective XSS involves immediate execution of the injected script, while Stored XSS persists over time, posing long-term threats. Dive into the diagrams for a comprehensive comparison of these attack vectors.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>数字签名如何工作</title>
+				<link>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/how-digital-signatures-work/</guid>
+				<description>&lt;p&gt;How Digital Signatures Work?&lt;/p&gt;&#xA;&lt;p&gt;A digital signature is a specific kind of electronic signature to sign and secure electronically transmitted documents.&lt;/p&gt;&#xA;&lt;p&gt;Digital signatures are similar to physical signatures since they are unique to every person. They identify the identity of the signer.&lt;/p&gt;&#xA;&lt;p&gt;Here’s an example of the working process of a digital signature with Alice as the sender and John as the recipient:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Alice generates a cryptographic key pair consisting of a private key and a corresponding public key. The private key remains confidential and is known only to the signer, while the public key can be shared openly.&lt;/li&gt;&#xA;&lt;li&gt;The signer (Alice) uses a hash function to create a unique fixed-length string of numbers and letters, called a hash, from the document. This hash value represents the contents of the document.&lt;/li&gt;&#xA;&lt;li&gt;Alice uses their private key to encrypt the hash value of the message. This hash value is known as the digital signature.&lt;/li&gt;&#xA;&lt;li&gt;The digital signature is attached to the original document, creating a digitally signed document. It is transmitted over the network to the recipient.&lt;/li&gt;&#xA;&lt;li&gt;The recipient (John) extracts both the digital signature and the original hash value from the document.&lt;/li&gt;&#xA;&lt;li&gt;The recipient uses Alice’s public key to decrypt the digital signature. This produces a hash value that was originally encrypted with the private key.&lt;/li&gt;&#xA;&lt;li&gt;The recipient calculates a new hash value for the received message using the same hashing algorithm as the signer. They then compare this recalculated hash with the decrypted hash value obtained from the digital signature.&lt;/li&gt;&#xA;&lt;li&gt;If the hash values are equal, the digital signature is valid, and it is determined that the document has not been tampered with or altered.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/security/how-digital-signatures-work.gif&#34; alt=&#34;数字签名如何工作&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>JWT无状态身份验证的关键</title>
+				<link>https://tech.lucumt.info/docs/security/jwt-101-key-to-stateless-authentication.gif/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/security/jwt-101-key-to-stateless-authentication.gif/</guid>
+				<description>&lt;p&gt;JWT 101: Key to Stateless Authentication&lt;/p&gt;&#xA;&lt;p&gt;JWT or JSON Web Tokens is an open standard for securely transmitting information between two parties. They are widely used for authentication and authorization.&lt;/p&gt;&#xA;&lt;p&gt;A JWT consists of three main components:&lt;/p&gt;&#xA;&lt;p&gt;1 - Header&#xA;Every JWT carries a header specifying the algorithms for signing the JWT. It’s written in JSON format.&lt;/p&gt;&#xA;&lt;p&gt;2 - Payload&#xA;The payload consists of the claims and the user data. There are different types of claims such as registered, public, and private claims.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

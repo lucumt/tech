@@ -1,32 +1,36 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>微服务开发 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/microservice/develop/</link>
-    <description>Recent content in 微服务开发 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/microservice/develop/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>网关的作用</title>
-      <link>https://tech.lucumt.info/docs/microservice/develop/what-does-api-gateway-do/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/microservice/develop/what-does-api-gateway-do/</guid>
-      <description>What does API gateway do? The diagram below shows the detail.&#xA;Step 1 - The client sends an HTTP request to the API gateway.&#xA;Step 2 - The API gateway parses and validates the attributes in the HTTP request.&#xA;Step 3 - The API gateway performs allow-list/deny-list checks.&#xA;Step 4 - The API gateway talks to an identity provider for authentication and authorization.&#xA;Step 5 - The rate limiting rules are applied to the request.</description>
-    </item>
-    <item>
-      <title>微服务最佳实践</title>
-      <link>https://tech.lucumt.info/docs/microservice/develop/microservice-best-practices/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/microservice/develop/microservice-best-practices/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>微服务开发的9个最佳实践</title>
-      <link>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</guid>
-      <description>Creating a system using microservices is extremely difficult unless you follow some strong principles.&#xA;9 best practices that you must know before building microservices:&#xA;1 - Design For Failure A distributed system with microservices is going to fail.&#xA;You must design the system to tolerate failure at multiple levels such as infrastructure, database, and individual services. Use circuit breakers, bulkheads, or graceful degradation methods to deal with failures.&#xA;2 - Build Small Services A microservice should not do multiple things at once.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>微服务开发 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/microservice/develop/</link>
+		<description>Recent content in 微服务开发 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/microservice/develop/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>网关的作用</title>
+				<link>https://tech.lucumt.info/docs/microservice/develop/what-does-api-gateway-do/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/microservice/develop/what-does-api-gateway-do/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/microservice/develop/what-does-api-gateway-do.gif&#34; alt=&#34;微服务最佳实践&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;What does API gateway do?&#xA;The diagram below shows the detail.&lt;/p&gt;&#xA;&lt;p&gt;Step 1 - The client sends an HTTP request to the API gateway.&lt;/p&gt;&#xA;&lt;p&gt;Step 2 - The API gateway parses and validates the attributes in the HTTP request.&lt;/p&gt;&#xA;&lt;p&gt;Step 3 - The API gateway performs allow-list/deny-list checks.&lt;/p&gt;&#xA;&lt;p&gt;Step 4 - The API gateway talks to an identity provider for authentication and authorization.&lt;/p&gt;&#xA;&lt;p&gt;Step 5 - The rate limiting rules are applied to the request. If it is over the limit, the request is rejected.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>微服务最佳实践</title>
+				<link>https://tech.lucumt.info/docs/microservice/develop/microservice-best-practices/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/microservice/develop/microservice-best-practices/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/microservice/develop/microservice-best-practices.jfif&#34; alt=&#34;微服务最佳实践&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>微服务开发的9个最佳实践</title>
+				<link>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/microservice/develop/9-best-practices-for-building-microservices/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/microservice/develop/9-best-practices-for-building-microservices.gif&#34; alt=&#34;微服务开发的9个最佳实践&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Creating a system using microservices is extremely difficult unless you follow some strong principles.&lt;/p&gt;&#xA;&lt;p&gt;9 best practices that you must know before building microservices:&lt;/p&gt;&#xA;&lt;p&gt;1 - Design For Failure&#xA;A distributed system with microservices is going to fail.&lt;/p&gt;&#xA;&lt;p&gt;You must design the system to tolerate failure at multiple levels such as infrastructure, database, and individual services. Use circuit breakers, bulkheads, or graceful degradation methods to deal with failures.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

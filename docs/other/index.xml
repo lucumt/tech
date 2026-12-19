@@ -1,32 +1,36 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>其它 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/other/</link>
-    <description>Recent content in 其它 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/other/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>老毛子请停止战争</title>
-      <link>https://tech.lucumt.info/docs/other/stop-the-war/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/other/stop-the-war/</guid>
-      <description> 如果乌克兰停止战斗，乌克兰就会灭亡，如果俄罗斯停止战斗，战争就会结束 不论其他中国人的观点如何，我从第一天开始就坚定地支持乌克兰，并且会一直支持下去，正义终将战胜邪恶！ </description>
-    </item>
-    <item>
-      <title>Visa是如何挣钱的</title>
-      <link>https://tech.lucumt.info/docs/other/how-visa-make-money/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/other/how-visa-make-money/</guid>
-      <description>Why is the credit card called “𝐭𝐡𝐞 𝐦𝐨𝐬𝐭 𝐩𝐫𝐨𝐟𝐢𝐭𝐚𝐛𝐥𝐞 product in banks”? How does VISA/Mastercard make money?&#xA;The diagram below shows the economics of the credit card payment flow.&#xA;The cardholder pays a merchant $100 to buy a product.&#xA;The merchant benefits from the use of the credit card with higher sales volume, and needs to compensate the issuer and the card network for providing the payment service. The acquiring bank sets a fee with the merchant, called the “𝐦𝐞𝐫𝐜𝐡𝐚𝐧𝐭 𝐝𝐢𝐬𝐜𝐨𝐮𝐧𝐭 𝐟𝐞𝐞.</description>
-    </item>
-    <item>
-      <title>软件架构学习资料</title>
-      <link>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</guid>
-      <description>Resources to Learn Software Architecture&#xA;Software Design Books Some books that can help are DDIA, System Design Volume 1 &amp;amp; 2, Clean Architecture, Domain-Driven Design, and Software Architecture: the Hard Parts&#xA;Tech Blogs and Newsletters Read technical blogs by companies like Netflix, Uber, Meta, and Airbnb. Also, the ByteByteGo newsletter provides insights into software design every week.&#xA;YouTube Channels and Architectural Resources YouTube channels like MIT Distributed Systems, Goto Conferences, and ByteByteGo can help with software architecture and system design.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>其它 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/other/</link>
+		<description>Recent content in 其它 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/other/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>老毛子请停止战争</title>
+				<link>https://tech.lucumt.info/docs/other/stop-the-war/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/other/stop-the-war/</guid>
+				<description>&lt;ul&gt;&#xA;&lt;li&gt;如果乌克兰停止战斗，乌克兰就会灭亡，如果俄罗斯停止战斗，战争就会结束&lt;/li&gt;&#xA;&lt;li&gt;不论其他中国人的观点如何，我从第一天开始就坚定地支持乌克兰，并且会一直支持下去，正义终将战胜邪恶！&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/other/Jenkins-stop-the-war.svg&#34; alt=&#34;Stop The War&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Visa是如何挣钱的</title>
+				<link>https://tech.lucumt.info/docs/other/how-visa-make-money/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/other/how-visa-make-money/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/other/how-visa-make-money.gif&#34; alt=&#34;Visa如何挣钱的&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Why is the credit card called “𝐭𝐡𝐞 𝐦𝐨𝐬𝐭 𝐩𝐫𝐨𝐟𝐢𝐭𝐚𝐛𝐥𝐞 product in banks”? How does VISA/Mastercard make money?&lt;/p&gt;&#xA;&lt;p&gt;The diagram below shows the economics of the credit card payment flow.&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;The cardholder pays a merchant $100 to buy a product.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;The merchant benefits from the use of the credit card with higher sales volume, and needs to compensate the issuer and the card network for providing the payment service. The acquiring bank sets a fee with the merchant, called the “𝐦𝐞𝐫𝐜𝐡𝐚𝐧𝐭 𝐝𝐢𝐬𝐜𝐨𝐮𝐧𝐭 𝐟𝐞𝐞.”&lt;/p&gt;&#xA;&lt;p&gt;3 - 4. The acquiring bank keeps $0.25 as the 𝐚𝐜𝐪𝐮𝐢𝐫𝐢𝐧𝐠 𝐦𝐚𝐫𝐤𝐮𝐩, and $1.75 is paid to the issuing bank as the 𝐢𝐧𝐭𝐞𝐫𝐜𝐡𝐚𝐧𝐠𝐞 𝐟𝐞𝐞. The merchant discount fee should cover the interchange fee.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>软件架构学习资料</title>
+				<link>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/other/24-best-resource-to-learn/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/other/24-best-resource-to-learn.jfif&#34; alt=&#34;Visa如何挣钱的&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Resources to Learn Software Architecture&lt;/p&gt;&#xA;&lt;p&gt;Software Design Books&#xA;Some books that can help are DDIA, System Design Volume 1 &amp;amp; 2, Clean Architecture, Domain-Driven Design, and Software Architecture: the Hard Parts&lt;/p&gt;&#xA;&lt;p&gt;Tech Blogs and Newsletters&#xA;Read technical blogs by companies like Netflix, Uber, Meta, and Airbnb. Also, the ByteByteGo newsletter provides insights into software design every week.&lt;/p&gt;&#xA;&lt;p&gt;YouTube Channels and Architectural Resources&#xA;YouTube channels like MIT Distributed Systems, Goto Conferences, and ByteByteGo can help with software architecture and system design. Azure Architecture Center and AWS Architecture Blog are other important resources.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

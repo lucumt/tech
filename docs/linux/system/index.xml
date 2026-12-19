@@ -1,32 +1,36 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Linux系统 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/linux/system/</link>
-    <description>Recent content in Linux系统 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/linux/system/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>文件类型说明</title>
-      <link>https://tech.lucumt.info/docs/linux/system/linux-file-system/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/linux/system/linux-file-system/</guid>
-      <description>The Linux file system used to resemble an unorganized town where individuals constructed their houses wherever they pleased. However, in 1994, the Filesystem Hierarchy Standard (FHS) was introduced to bring order to the Linux file system.&#xA;By implementing a standard like the FHS, software can ensure a consistent layout across various Linux distributions. Nonetheless, not all Linux distributions strictly adhere to this standard. They often incorporate their own unique elements or cater to specific requirements.</description>
-    </item>
-    <item>
-      <title>文件权限说明</title>
-      <link>https://tech.lucumt.info/docs/linux/system/linux-file-permissions/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/linux/system/linux-file-permissions/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Linux启动过程详解</title>
-      <link>https://tech.lucumt.info/docs/linux/system/linux-boot-process-explained/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/linux/system/linux-boot-process-explained/</guid>
-      <description>Linux Boot Process Illustrated&#xA;The diagram below shows the steps.&#xA;Step 1 - When we turn on the power, BIOS (Basic Input/Output System) or UEFI (Unified Extensible Firmware Interface) firmware is loaded from non-volatile memory, and executes POST (Power On Self Test).&#xA;Step 2 - BIOS/UEFI detects the devices connected to the system, including CPU, RAM, and storage.&#xA;Step 3 - Choose a booting device to boot the OS from.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>Linux系统 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/linux/system/</link>
+		<description>Recent content in Linux系统 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/linux/system/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>文件类型说明</title>
+				<link>https://tech.lucumt.info/docs/linux/system/linux-file-system/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/linux/system/linux-file-system/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/linux/system/linux-file-system.gif&#34; alt=&#34;文件类型说明&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;The Linux file system used to resemble an unorganized town where individuals constructed their houses wherever they pleased. However, in 1994, the Filesystem Hierarchy Standard (FHS) was introduced to bring order to the Linux file system.&lt;/p&gt;&#xA;&lt;p&gt;By implementing a standard like the FHS, software can ensure a consistent layout across various Linux distributions. Nonetheless, not all Linux distributions strictly adhere to this standard. They often incorporate their own unique elements or cater to specific requirements.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>文件权限说明</title>
+				<link>https://tech.lucumt.info/docs/linux/system/linux-file-permissions/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/linux/system/linux-file-permissions/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/linux/system/linux-file-permissions.jfif&#34; alt=&#34;文件类型说明&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Linux启动过程详解</title>
+				<link>https://tech.lucumt.info/docs/linux/system/linux-boot-process-explained/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/linux/system/linux-boot-process-explained/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/linux/system/linux-boot-process-explained.gif&#34; alt=&#34;Linux启动过程详解&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Linux Boot Process Illustrated&lt;/p&gt;&#xA;&lt;p&gt;The diagram below shows the steps.&lt;/p&gt;&#xA;&lt;p&gt;Step 1 - When we turn on the power, BIOS (Basic Input/Output System) or UEFI (Unified Extensible Firmware Interface) firmware is loaded from non-volatile memory, and executes POST (Power On Self Test).&lt;/p&gt;&#xA;&lt;p&gt;Step 2 - BIOS/UEFI detects the devices connected to the system, including CPU, RAM, and storage.&lt;/p&gt;&#xA;&lt;p&gt;Step 3 - Choose a booting device to boot the OS from. This can be the hard drive, the network server, or CD ROM.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

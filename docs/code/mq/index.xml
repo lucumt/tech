@@ -1,46 +1,50 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>消息中间件 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/code/mq/</link>
-    <description>Recent content in 消息中间件 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/code/mq/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Kafka的5种使用场景</title>
-      <link>https://tech.lucumt.info/docs/code/mq/top-5-kafka-use-cases/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/mq/top-5-kafka-use-cases/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>kakfa丢失消息的场景</title>
-      <link>https://tech.lucumt.info/docs/code/mq/can-kafka-lose-messages/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/mq/can-kafka-lose-messages/</guid>
-      <description>Error handling is one of the most important aspects of building reliable systems.&#xA;Today, we will discuss an important topic: Can Kafka lose messages?&#xA;A common belief among many developers is that Kafka, by its very design, guarantees no message loss. However, understanding the nuances of Kafka&amp;rsquo;s architecture and configuration is essential to truly grasp how and when it might lose messages, and more importantly, how to prevent such scenarios.</description>
-    </item>
-    <item>
-      <title>Reddit核心架构</title>
-      <link>https://tech.lucumt.info/docs/code/mq/the-core-reddit-architecture/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/mq/the-core-reddit-architecture/</guid>
-      <description>A quick look at Reddit’s Core Architecture that helps it serve over 1 billion users every month.&#xA;This information is based on research from many Reddit engineering blogs. But since architecture is ever-evolving, things might have changed in some aspects.&#xA;The main points of Reddit’s architecture are as follows:&#xA;Reddit uses a Content Delivery Network (CDN) from Fastly as a front for the application&#xA;Reddit started using jQuery in early 2009.</description>
-    </item>
-    <item>
-      <title>Kafka核心概念</title>
-      <link>https://tech.lucumt.info/docs/code/mq/kafka-101/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/mq/kafka-101/</guid>
-      <description>The Ultimate Kafka 101 You Cannot Miss&#xA;Kafka is super-popular but can be overwhelming in the beginning.&#xA;Here are 8 simple steps that can help you understand the fundamentals of Kafka.&#xA;1 - What is Kafka? Kafka is a distributed event store and a streaming platform. It began as an internal project at LinkedIn and now powers some of the largest data pipelines in the world in orgs like Netflix, Uber, etc.</description>
-    </item>
-    <item>
-      <title>消息队列的演化</title>
-      <link>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</guid>
-      <description></description>
-    </item>
-  </channel>
+	<channel>
+		<title>消息中间件 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/code/mq/</link>
+		<description>Recent content in 消息中间件 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/code/mq/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Kafka的5种使用场景</title>
+				<link>https://tech.lucumt.info/docs/code/mq/top-5-kafka-use-cases/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/mq/top-5-kafka-use-cases/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/mq/top-5-kafka-use-cases.gif&#34; alt=&#34;Kafka的5种使用场景&#34; title=&#34;Kafka的5种使用场景&#34;/&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>kakfa丢失消息的场景</title>
+				<link>https://tech.lucumt.info/docs/code/mq/can-kafka-lose-messages/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/mq/can-kafka-lose-messages/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/mq/can-kafka-lose-messages.gif&#34; alt=&#34;kakfa丢失消息的场景&#34; title=&#34;kakfa丢失消息的场景&#34;/&gt;&lt;/p&gt;&#xA;&lt;p&gt;Error handling is one of the most important aspects of building reliable systems.&lt;/p&gt;&#xA;&lt;p&gt;Today, we will discuss an important topic: Can Kafka lose messages?&lt;/p&gt;&#xA;&lt;p&gt;A common belief among many developers is that Kafka, by its very design, guarantees no message loss. However, understanding the nuances of Kafka&amp;rsquo;s architecture and configuration is essential to truly grasp how and when it might lose messages, and more importantly, how to prevent such scenarios.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Reddit核心架构</title>
+				<link>https://tech.lucumt.info/docs/code/mq/the-core-reddit-architecture/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/mq/the-core-reddit-architecture/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/mq/the-core-reddit-architecture.gif&#34; alt=&#34;Reddit核心架构&#34; title=&#34;Reddit核心架构&#34;/&gt;&lt;/p&gt;&#xA;&lt;p&gt;A quick look at Reddit’s Core Architecture that helps it serve over 1 billion users every month.&lt;/p&gt;&#xA;&lt;p&gt;This information is based on research from many Reddit engineering blogs. But since architecture is ever-evolving, things might have changed in some aspects.&lt;/p&gt;&#xA;&lt;p&gt;The main points of Reddit’s architecture are as follows:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Reddit uses a Content Delivery Network (CDN) from Fastly as a front for the application&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Reddit started using jQuery in early 2009. Later on, they started using Typescript and have now moved to modern Node.js frameworks. Over the years, Reddit has also built mobile apps for Android and iOS.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Within the application stack, the load balancer sits in front and routes incoming requests to the appropriate services.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Reddit started as a Python-based monolithic application but has since started moving to microservices built using Go.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Reddit heavily uses GraphQL for its API layer. In early 2021, they started moving to GraphQL Federation, which is a way to combine multiple smaller GraphQL APIs known as Domain Graph Services (DGS). In 2022, the GraphQL team at Reddit added several new Go subgraphs for core Reddit entities thereby splitting the GraphQL monolith.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;From a data storage point of view, Reddit relies on Postgres for its core data model. To reduce the load on the database, they use memcached in front of Postgres. Also, they use Cassandra quite heavily for new features mainly because of its resiliency and availability properties.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;To support data replication and maintain cache consistency, Reddit uses Debezium to run a Change Data Capture process.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Expensive operations such as a user voting or submitting a link are deferred to an async job queue via RabbitMQ and processed by job workers. For content safety checks and moderation, they use Kafka to transfer data in real-time to run rules over them.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Reddit uses AWS and Kubernetes as the hosting platform for its various apps and internal services.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;For deployment and infrastructure, they use Spinnaker, Drone CI, and Terraform.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>Kafka核心概念</title>
+				<link>https://tech.lucumt.info/docs/code/mq/kafka-101/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/mq/kafka-101/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/mq/kafka-101.gif&#34; alt=&#34;Kafka核心概念&#34; title=&#34;Kafka核心概念&#34;/&gt;&lt;/p&gt;&#xA;&lt;p&gt;The Ultimate Kafka 101 You Cannot Miss&lt;/p&gt;&#xA;&lt;p&gt;Kafka is super-popular but can be overwhelming in the beginning.&lt;/p&gt;&#xA;&lt;p&gt;Here are 8 simple steps that can help you understand the fundamentals of Kafka.&lt;/p&gt;&#xA;&lt;p&gt;1 - What is Kafka?&#xA;Kafka is a distributed event store and a streaming platform. It began as an internal project at LinkedIn and now powers some of the largest data pipelines in the world in orgs like Netflix, Uber, etc.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>消息队列的演化</title>
+				<link>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/mq/how-do-message-queues-evolve/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/mq/how-do-message-queues-evolve.gif&#34; alt=&#34;消息队列的演化&#34; title=&#34;消息队列的演化&#34;/&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

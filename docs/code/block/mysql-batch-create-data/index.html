@@ -4,27 +4,96 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="利用mysql的存储过程快速插入大量数据
-1DELIMITER $$ 2 3USE `test`$$ 4 5DROP PROCEDURE IF EXISTS `add_user_batch`$$ 6 7CREATE DEFINER=`root`@`%` PROCEDURE `add_user_batch`(IN COUNT INT) 8BEGIN 9 DECLARE i INT; 10 DECLARE t_name VARCHAR(8); 11 DECLARE t_tag VARCHAR(20); 12 DECLARE t_age INT(2); 13 DECLARE t_sql_template VARCHAR(100); 14 DECLARE t_sql TEXT; 15 DECLARE t_tag_mod_val INT DEFAULT(25); 16 DECLARE t_commit_mod_val INT DEFAULT(100); 17 18 DECLARE t_start_time DATETIME; 19 DECLARE t_end_time DATETIME; 20 21 TRUNCATE TABLE `system_user`; 22 23 SET t_start_time=NOW(); 24 SET t_sql_template = &#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;; 25 SET t_sql = t_sql_template; 26 SET i = 1; 27 WHILE i &lt;= COUNT 28 DO 29 SET t_age = FLOOR(1 &#43; RAND() * 60); 30 SET t_name = LEFT(UUID(), 8); 31 -- 给tag随机制造空值 32 IF MOD(i, t_tag_mod_val) = 0 THEN 33 SET t_tag = &#34;NULL&#34;; 34 ELSE 35 SET t_tag = CONCAT(&#34;&#39;&#34;,LEFT(UUID(), 8),&#34;&#39;&#34;); 36 END IF; 37 38 SET t_sql = CONCAT(t_sql,&#34;(&#39;&#34;,t_name,&#34;&#39;,&#34;,t_age,&#34;,&#34;,t_tag,&#34;)&#34;); 39 40 IF MOD(i,t_commit_mod_val) !">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://tech.lucumt.info/docs/code/block/mysql-batch-create-data/">
-  <meta property="og:site_name" content="个人笔记">
-  <meta property="og:title" content="MySQL批量制造数据">
-  <meta property="og:description" content="利用mysql的存储过程快速插入大量数据
-1DELIMITER $$ 2 3USE `test`$$ 4 5DROP PROCEDURE IF EXISTS `add_user_batch`$$ 6 7CREATE DEFINER=`root`@`%` PROCEDURE `add_user_batch`(IN COUNT INT) 8BEGIN 9 DECLARE i INT; 10 DECLARE t_name VARCHAR(8); 11 DECLARE t_tag VARCHAR(20); 12 DECLARE t_age INT(2); 13 DECLARE t_sql_template VARCHAR(100); 14 DECLARE t_sql TEXT; 15 DECLARE t_tag_mod_val INT DEFAULT(25); 16 DECLARE t_commit_mod_val INT DEFAULT(100); 17 18 DECLARE t_start_time DATETIME; 19 DECLARE t_end_time DATETIME; 20 21 TRUNCATE TABLE `system_user`; 22 23 SET t_start_time=NOW(); 24 SET t_sql_template = &#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;; 25 SET t_sql = t_sql_template; 26 SET i = 1; 27 WHILE i &lt;= COUNT 28 DO 29 SET t_age = FLOOR(1 &#43; RAND() * 60); 30 SET t_name = LEFT(UUID(), 8); 31 -- 给tag随机制造空值 32 IF MOD(i, t_tag_mod_val) = 0 THEN 33 SET t_tag = &#34;NULL&#34;; 34 ELSE 35 SET t_tag = CONCAT(&#34;&#39;&#34;,LEFT(UUID(), 8),&#34;&#39;&#34;); 36 END IF; 37 38 SET t_sql = CONCAT(t_sql,&#34;(&#39;&#34;,t_name,&#34;&#39;,&#34;,t_age,&#34;,&#34;,t_tag,&#34;)&#34;); 39 40 IF MOD(i,t_commit_mod_val) !">
-  <meta property="og:locale" content="zh_cn">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="docs">
+ 1DELIMITER $$
+ 2
+ 3USE `test`$$
+ 4
+ 5DROP PROCEDURE IF EXISTS `add_user_batch`$$
+ 6
+ 7CREATE DEFINER=`root`@`%` PROCEDURE `add_user_batch`(IN COUNT INT)
+ 8BEGIN
+ 9    DECLARE i INT;
+10    DECLARE t_name VARCHAR(8);
+11    DECLARE t_tag VARCHAR(20);
+12    DECLARE t_age INT(2);
+13    DECLARE t_sql_template VARCHAR(100);
+14    DECLARE t_sql TEXT;   
+15    DECLARE t_tag_mod_val INT DEFAULT(25);
+16    DECLARE t_commit_mod_val INT DEFAULT(100);
+17    
+18    DECLARE t_start_time DATETIME;
+19    DECLARE t_end_time DATETIME;    
+20    
+21    TRUNCATE TABLE `system_user`;
+22    
+23    SET t_start_time=NOW();
+24    SET t_sql_template = &#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;;
+25    SET t_sql = t_sql_template;
+26    SET i = 1;
+27    WHILE i &lt;= COUNT
+28        DO
+29            SET t_age = FLOOR(1 &#43; RAND() * 60);
+30            SET t_name = LEFT(UUID(), 8);
+31            -- 给tag随机制造空值
+32            IF MOD(i, t_tag_mod_val) = 0 THEN
+33                SET t_tag = &#34;NULL&#34;;
+34            ELSE
+35                SET t_tag = CONCAT(&#34;&#39;&#34;,LEFT(UUID(), 8),&#34;&#39;&#34;);
+36            END IF;
+37 
+38            SET t_sql = CONCAT(t_sql,&#34;(&#39;&#34;,t_name,&#34;&#39;,&#34;,t_age,&#34;,&#34;,t_tag,&#34;)&#34;);
+39            
+40            IF MOD(i,t_commit_mod_val) != 0 THEN
+41              SET t_sql = CONCAT(t_sql,&#34;,&#34;);
+42            ELSE
+43              SET t_sql = CONCAT(t_sql,&#34;;&#34;);
+44                   -- 只要达到t_commit_mod_val要求的次数，就执行并提交
+45                   SET @insert_sql = t_sql;
+46                   PREPARE stmt FROM @insert_sql;
+47                   EXECUTE stmt;
+48                   DEALLOCATE PREPARE stmt;
+49                   COMMIT;
+50              SET t_sql=t_sql_template;
+51            END IF;
+52            SET i = i &#43; 1;
+53        END WHILE;
+54        
+55        -- 不能被t_commit_mod_val整除时，余下的数据处理
+56        IF LENGTH(t_sql) &gt; LENGTH(t_sql_template) THEN
+57                   SET t_sql=CONCAT(SUBSTRING(t_sql,1,LENGTH(t_sql)-1),&#39;;&#39;);
+58                   SET @insert_sql = t_sql;
+59                   PREPARE stmt FROM @insert_sql;
+60                   EXECUTE stmt;
+61                   DEALLOCATE PREPARE stmt;
+62                   COMMIT;
+63        END IF;
+64        SET t_end_time=NOW();
+65        SELECT CONCAT(&#39;insert data success,time cost &#39;,TIMEDIFF(t_end_time,t_start_time)) AS finishedTag;
+66END$$
+67
+68DELIMITER ;
+">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b21">
+<meta name="color-scheme" content="light dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><meta property="og:url" content="https://tech.lucumt.info/docs/code/block/mysql-batch-create-data/">
+	<meta property="og:site_name" content="个人笔记">
+	<meta property="og:title" content="MySQL批量制造数据">
+	<meta property="og:description" content="利用mysql的存储过程快速插入大量数据
+1DELIMITER $$ 2 3USE `test`$$ 4 5DROP PROCEDURE IF EXISTS `add_user_batch`$$ 6 7CREATE DEFINER=`root`@`%` PROCEDURE `add_user_batch`(IN COUNT INT) 8BEGIN 9 DECLARE i INT; 10 DECLARE t_name VARCHAR(8); 11 DECLARE t_tag VARCHAR(20); 12 DECLARE t_age INT(2); 13 DECLARE t_sql_template VARCHAR(100); 14 DECLARE t_sql TEXT; 15 DECLARE t_tag_mod_val INT DEFAULT(25); 16 DECLARE t_commit_mod_val INT DEFAULT(100); 17 18 DECLARE t_start_time DATETIME; 19 DECLARE t_end_time DATETIME; 20 21 TRUNCATE TABLE `system_user`; 22 23 SET t_start_time=NOW(); 24 SET t_sql_template = &#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;; 25 SET t_sql = t_sql_template; 26 SET i = 1; 27 WHILE i &lt;= COUNT 28 DO 29 SET t_age = FLOOR(1 &#43; RAND() * 60); 30 SET t_name = LEFT(UUID(), 8); 31 -- 给tag随机制造空值 32 IF MOD(i, t_tag_mod_val) = 0 THEN 33 SET t_tag = &#34;NULL&#34;; 34 ELSE 35 SET t_tag = CONCAT(&#34;&#39;&#34;,LEFT(UUID(), 8),&#34;&#39;&#34;); 36 END IF; 37 38 SET t_sql = CONCAT(t_sql,&#34;(&#39;&#34;,t_name,&#34;&#39;,&#34;,t_age,&#34;,&#34;,t_tag,&#34;)&#34;); 39 40 IF MOD(i,t_commit_mod_val) != 0 THEN 41 SET t_sql = CONCAT(t_sql,&#34;,&#34;); 42 ELSE 43 SET t_sql = CONCAT(t_sql,&#34;;&#34;); 44 -- 只要达到t_commit_mod_val要求的次数，就执行并提交 45 SET @insert_sql = t_sql; 46 PREPARE stmt FROM @insert_sql; 47 EXECUTE stmt; 48 DEALLOCATE PREPARE stmt; 49 COMMIT; 50 SET t_sql=t_sql_template; 51 END IF; 52 SET i = i &#43; 1; 53 END WHILE; 54 55 -- 不能被t_commit_mod_val整除时，余下的数据处理 56 IF LENGTH(t_sql) &gt; LENGTH(t_sql_template) THEN 57 SET t_sql=CONCAT(SUBSTRING(t_sql,1,LENGTH(t_sql)-1),&#39;;&#39;); 58 SET @insert_sql = t_sql; 59 PREPARE stmt FROM @insert_sql; 60 EXECUTE stmt; 61 DEALLOCATE PREPARE stmt; 62 COMMIT; 63 END IF; 64 SET t_end_time=NOW(); 65 SELECT CONCAT(&#39;insert data success,time cost &#39;,TIMEDIFF(t_end_time,t_start_time)) AS finishedTag; 66END$$ 67 68DELIMITER ;">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="docs">
 <title>MySQL批量制造数据 | 个人笔记</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png" >
 <link rel="canonical" href="https://tech.lucumt.info/docs/code/block/mysql-batch-create-data/">
-<link rel="stylesheet" href="/book.min.b3ccae268f9c38a56a5e1cbf66c98d5332f11265d451c193c90d21d18270625f.css" integrity="sha256-s8yuJo&#43;cOKVqXhy/ZsmNUzLxEmXUUcGTyQ0h0YJwYl8=" crossorigin="anonymous">
+<link rel="stylesheet" href="/book.min.07b455f3b469fc1012dfeaac5d4a4f0977be51ae403a45ca12bb3f354717082a.css" integrity="sha256-B7RV87Rp/BAS3&#43;qsXUpPCXe&#43;Ua5AOkXKErs/NUcXCCo=" crossorigin="anonymous">
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/en.search.min.b398cd9d1d1ca53a62f350bd95123765cabdf63a08a069c34d8af34e5df05f37.js" integrity="sha256-s5jNnR0cpTpi81C9lRI3Zcq99joIoGnDTYrzTl3wXzc=" crossorigin="anonymous"></script>
-
-  
-
+  <script defer src="/zh.search.min.b3a4f55b80014015b202958666c3a9b5fa956db9936bc255c1a36dc0e7499031.js" integrity="sha256-s6T1W4ABQBWyApWGZsOptfqVbbmTa8JVwaNtwOdJkDE=" crossorigin="anonymous"></script>
 <!--
 Made with Book Theme
 https://github.com/alex-shpak/hugo-book
@@ -40,13 +109,32 @@ https://github.com/alex-shpak/hugo-book
         
   <nav>
 <h2 class="book-brand">
-  <a class="flex align-center" href="/"><span>个人笔记</span>
+  <a class="flex align-center" href="/">
+    <svg class="book-brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="brandPlate" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-plate-a" offset="0"/>
+          <stop class="brand-stop-plate-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandBorder" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-border-a" offset="0"/>
+          <stop class="brand-stop-border-b" offset="1"/>
+        </linearGradient>
+        <linearGradient id="brandInk" x1="11" y1="26" x2="29" y2="13" gradientUnits="userSpaceOnUse">
+          <stop class="brand-stop-ink-a" offset="0"/>
+          <stop class="brand-stop-ink-b" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
+      <path d="M12.5 14.5h15M12.5 20h11.5M12.5 25.5h7" fill="none" stroke="url(#brandInk)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="brand-dot" cx="27.2" cy="25.5" r="1.9"/>
+    </svg><span>个人笔记</span>
   </a>
 </h2>
 
 
 <div class="book-search hidden">
-  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <input type="text" id="book-search-input" placeholder="搜索" aria-label="搜索" maxlength="64" data-hotkeys="s/" />
   <div class="book-search-spinner hidden"></div>
   <ul id="book-search-results"></ul>
 </div>
@@ -77,8 +165,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bf811b2740dc219e21d86019d2c3653d" class="toggle"  />
-    <label for="section-bf811b2740dc219e21d86019d2c3653d" class="flex justify-between">
+    <input type="checkbox" id="section-28462b672dbc73ca514dabe4b73173d5" class="toggle"  />
+    <label for="section-28462b672dbc73ca514dabe4b73173d5" class="flex justify-between">
       <a role="button" class="">AI</a>
     </label>
   
@@ -163,8 +251,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-52a19f941dcfe66de6ed1cd418a84103" class="toggle"  />
-    <label for="section-52a19f941dcfe66de6ed1cd418a84103" class="flex justify-between">
+    <input type="checkbox" id="section-d0bb97656311d8b1fc47e2bbe273d440" class="toggle"  />
+    <label for="section-d0bb97656311d8b1fc47e2bbe273d440" class="flex justify-between">
       <a href="/docs/linux/" class="">Linux</a>
     </label>
   
@@ -179,8 +267,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a7afcaf46e150f46a978893f31be4a48" class="toggle"  />
-    <label for="section-a7afcaf46e150f46a978893f31be4a48" class="flex justify-between">
+    <input type="checkbox" id="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="toggle"  />
+    <label for="section-04eaaf6dce8a188df64cd33ab25ff1ca" class="flex justify-between">
       <a role="button" class="">Linux系统</a>
     </label>
   
@@ -244,8 +332,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-cba71af17e8e2d095fdfaf1ec847ef89" class="toggle"  />
-    <label for="section-cba71af17e8e2d095fdfaf1ec847ef89" class="flex justify-between">
+    <input type="checkbox" id="section-e56dc476bfb7b9802c122751c86af811" class="toggle"  />
+    <label for="section-e56dc476bfb7b9802c122751c86af811" class="flex justify-between">
       <a role="button" class="">算法</a>
     </label>
   
@@ -304,8 +392,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5d396b9ad5f816a37baf43734deffc7c" class="toggle"  />
-    <label for="section-5d396b9ad5f816a37baf43734deffc7c" class="flex justify-between">
+    <input type="checkbox" id="section-072b235123cc9a7207da0f7eeef71379" class="toggle"  />
+    <label for="section-072b235123cc9a7207da0f7eeef71379" class="flex justify-between">
       <a role="button" class="">网络</a>
     </label>
   
@@ -320,8 +408,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-6dc6641999616ff5956127a7d7fee321" class="toggle"  />
-    <label for="section-6dc6641999616ff5956127a7d7fee321" class="flex justify-between">
+    <input type="checkbox" id="section-6af5723bd09e7504b2f5a19f43a1aa30" class="toggle"  />
+    <label for="section-6af5723bd09e7504b2f5a19f43a1aa30" class="flex justify-between">
       <a role="button" class="">网络安全</a>
     </label>
   
@@ -336,7 +424,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
+    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
   
 
         </li>
@@ -349,7 +437,7 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <a href="/docs/network/security/https-under-the-hood/" class="">HTTPS连接过程揭秘</a>
+    <a href="/docs/network/security/https-handshake/" class="">HTTPS连接建立过程</a>
   
 
         </li>
@@ -515,8 +603,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-2c49013a399c9c118baaabbde9c86f47" class="toggle"  />
-    <label for="section-2c49013a399c9c118baaabbde9c86f47" class="flex justify-between">
+    <input type="checkbox" id="section-14a4e0f1171431fd63d2fe06ce32437d" class="toggle"  />
+    <label for="section-14a4e0f1171431fd63d2fe06ce32437d" class="flex justify-between">
       <a role="button" class="">安全</a>
     </label>
   
@@ -627,8 +715,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-87454da32634ac3c44203f52e01458ea" class="toggle"  />
-    <label for="section-87454da32634ac3c44203f52e01458ea" class="flex justify-between">
+    <input type="checkbox" id="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="toggle"  />
+    <label for="section-8b4f32a4fefb976d143cb3b02ab3d6c2" class="flex justify-between">
       <a role="button" class="">运维</a>
     </label>
   
@@ -700,8 +788,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-28a50411accaecc16bc0763b9c190330" class="toggle"  />
-    <label for="section-28a50411accaecc16bc0763b9c190330" class="flex justify-between">
+    <input type="checkbox" id="section-5b5ac6e1978ac91412e4f77a2aae133e" class="toggle"  />
+    <label for="section-5b5ac6e1978ac91412e4f77a2aae133e" class="flex justify-between">
       <a role="button" class="">工具</a>
     </label>
   
@@ -716,8 +804,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="toggle"  />
-    <label for="section-1a59dcdcff5a7ac71a7de17eb2aaad29" class="flex justify-between">
+    <input type="checkbox" id="section-910ad3d96eabe60cde139ddcb303453a" class="toggle"  />
+    <label for="section-910ad3d96eabe60cde139ddcb303453a" class="flex justify-between">
       <a role="button" class="">Git</a>
     </label>
   
@@ -781,8 +869,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-b0b4a016bddda14181aeb79f92565d38" class="toggle" checked />
-    <label for="section-b0b4a016bddda14181aeb79f92565d38" class="flex justify-between">
+    <input type="checkbox" id="section-40d11d0d8de3a02afd9e3b22638208aa" class="toggle" checked />
+    <label for="section-40d11d0d8de3a02afd9e3b22638208aa" class="flex justify-between">
       <a role="button" class="">编程</a>
     </label>
   
@@ -797,8 +885,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-568f71b95ca56c34a1f8e3361712f1c0" class="toggle"  />
-    <label for="section-568f71b95ca56c34a1f8e3361712f1c0" class="flex justify-between">
+    <input type="checkbox" id="section-785e618368675c541bf8689cfd8bbef8" class="toggle"  />
+    <label for="section-785e618368675c541bf8689cfd8bbef8" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -974,8 +1062,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-355a174475df5241187c1a79bd3c62e8" class="toggle"  />
-    <label for="section-355a174475df5241187c1a79bd3c62e8" class="flex justify-between">
+    <input type="checkbox" id="section-555fe8277865e0849460f7a5582711d4" class="toggle"  />
+    <label for="section-555fe8277865e0849460f7a5582711d4" class="flex justify-between">
       <a href="/docs/code/front/" class="">前端</a>
     </label>
   
@@ -1021,8 +1109,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-a492e0e982492102fba29e206d0fb4b6" class="toggle" checked />
-    <label for="section-a492e0e982492102fba29e206d0fb4b6" class="flex justify-between">
+    <input type="checkbox" id="section-d670e2cb7dfff03b269820addd51944c" class="toggle" checked />
+    <label for="section-d670e2cb7dfff03b269820addd51944c" class="flex justify-between">
       <a role="button" class="">代码块</a>
     </label>
   
@@ -1133,8 +1221,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-696d705a2b46c69b305b09d50c7e21e8" class="toggle"  />
-    <label for="section-696d705a2b46c69b305b09d50c7e21e8" class="flex justify-between">
+    <input type="checkbox" id="section-883fefb74b28015c0e967d3af06d66ad" class="toggle"  />
+    <label for="section-883fefb74b28015c0e967d3af06d66ad" class="flex justify-between">
       <a role="button" class="">编程语言</a>
     </label>
   
@@ -1149,8 +1237,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-60c2211b06a947c255130fbdea00bc3c" class="toggle"  />
-    <label for="section-60c2211b06a947c255130fbdea00bc3c" class="flex justify-between">
+    <input type="checkbox" id="section-33f83188d8a7fd8069f544f655566f1f" class="toggle"  />
+    <label for="section-33f83188d8a7fd8069f544f655566f1f" class="flex justify-between">
       <a role="button" class="">java</a>
     </label>
   
@@ -1188,8 +1276,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fb3f827690f0c1bd664db67a92929f52" class="toggle"  />
-    <label for="section-fb3f827690f0c1bd664db67a92929f52" class="flex justify-between">
+    <input type="checkbox" id="section-c05824c4a99438589e628882408e11f2" class="toggle"  />
+    <label for="section-c05824c4a99438589e628882408e11f2" class="flex justify-between">
       <a role="button" class="">应用框架</a>
     </label>
   
@@ -1204,8 +1292,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-587392c7c45ae1c4da4ea615ec7f0634" class="toggle"  />
-    <label for="section-587392c7c45ae1c4da4ea615ec7f0634" class="flex justify-between">
+    <input type="checkbox" id="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="toggle"  />
+    <label for="section-e2b3dd0076538ba765ce8cbc8d2ec351" class="flex justify-between">
       <a role="button" class="">gRPC</a>
     </label>
   
@@ -1256,8 +1344,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1c652322eec5d5f6b80fca345979ae18" class="toggle"  />
-    <label for="section-1c652322eec5d5f6b80fca345979ae18" class="flex justify-between">
+    <input type="checkbox" id="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="toggle"  />
+    <label for="section-1da1af2c4411dbedbf9d27a67f64a1f0" class="flex justify-between">
       <a role="button" class="">设计模式</a>
     </label>
   
@@ -1290,8 +1378,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="toggle"  />
-    <label for="section-1af73868bc0e4dde76f5f0bc39ab26ed" class="flex justify-between">
+    <input type="checkbox" id="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="toggle"  />
+    <label for="section-32efbd39fbb3f772fc42ac73da9bcfc9" class="flex justify-between">
       <a role="button" class="">消息中间件</a>
     </label>
   
@@ -1381,8 +1469,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-592e3c4a3c4d07f73224af75385d9ef5" class="toggle"  />
-    <label for="section-592e3c4a3c4d07f73224af75385d9ef5" class="flex justify-between">
+    <input type="checkbox" id="section-2b24b99110bd709de7fcbd7ee357ba50" class="toggle"  />
+    <label for="section-2b24b99110bd709de7fcbd7ee357ba50" class="flex justify-between">
       <a role="button" class="">云原生</a>
     </label>
   
@@ -1454,8 +1542,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-0a244151e57cf93152c22fb180e3c337" class="toggle"  />
-    <label for="section-0a244151e57cf93152c22fb180e3c337" class="flex justify-between">
+    <input type="checkbox" id="section-4d26136cde0ebbb17540fcf558a29102" class="toggle"  />
+    <label for="section-4d26136cde0ebbb17540fcf558a29102" class="flex justify-between">
       <a role="button" class="">数据库</a>
     </label>
   
@@ -1470,8 +1558,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-5743d422546d9ab3986588e18d5e3ad4" class="toggle"  />
-    <label for="section-5743d422546d9ab3986588e18d5e3ad4" class="flex justify-between">
+    <input type="checkbox" id="section-a30be8a8d56175d67df8700595adbfee" class="toggle"  />
+    <label for="section-a30be8a8d56175d67df8700595adbfee" class="flex justify-between">
       <a role="button" class="">理论</a>
     </label>
   
@@ -1595,8 +1683,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-92687266628f975c50a36e588bcd92df" class="toggle"  />
-    <label for="section-92687266628f975c50a36e588bcd92df" class="flex justify-between">
+    <input type="checkbox" id="section-6a9609b454f4b441f4018078b46437ea" class="toggle"  />
+    <label for="section-6a9609b454f4b441f4018078b46437ea" class="flex justify-between">
       <a role="button" class="">Redis</a>
     </label>
   
@@ -1642,8 +1730,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-500d0439cb719d1250ee28df8179759c" class="toggle"  />
-    <label for="section-500d0439cb719d1250ee28df8179759c" class="flex justify-between">
+    <input type="checkbox" id="section-62c7686d6a5a433b71db461b2755de0b" class="toggle"  />
+    <label for="section-62c7686d6a5a433b71db461b2755de0b" class="flex justify-between">
       <a role="button" class="">ElasticSearch</a>
     </label>
   
@@ -1681,8 +1769,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="toggle"  />
-    <label for="section-8c073bff87aa3a3939e0bb0c1cec0d44" class="flex justify-between">
+    <input type="checkbox" id="section-da933d7b2245422d949b224e99b72236" class="toggle"  />
+    <label for="section-da933d7b2245422d949b224e99b72236" class="flex justify-between">
       <a role="button" class="">大数据</a>
     </label>
   
@@ -1715,8 +1803,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-d94d98ae724428f34f2a0587e52dd96c" class="toggle"  />
-    <label for="section-d94d98ae724428f34f2a0587e52dd96c" class="flex justify-between">
+    <input type="checkbox" id="section-6903eba3bb5c4122fea048cd9fcb7298" class="toggle"  />
+    <label for="section-6903eba3bb5c4122fea048cd9fcb7298" class="flex justify-between">
       <a role="button" class="">微服务</a>
     </label>
   
@@ -1731,8 +1819,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-bfd46b2f9bd0e36ee3189e636de386fc" class="toggle"  />
-    <label for="section-bfd46b2f9bd0e36ee3189e636de386fc" class="flex justify-between">
+    <input type="checkbox" id="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="toggle"  />
+    <label for="section-d2f5b9aa1a6127d5f8ca0b05917c260c" class="flex justify-between">
       <a role="button" class="">微服务开发</a>
     </label>
   
@@ -1796,8 +1884,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-f333c9def04102358b545028113318cb" class="toggle"  />
-    <label for="section-f333c9def04102358b545028113318cb" class="flex justify-between">
+    <input type="checkbox" id="section-e7761d46b79d2acb96495fa2388a48b4" class="toggle"  />
+    <label for="section-e7761d46b79d2acb96495fa2388a48b4" class="flex justify-between">
       <a role="button" class="">测试</a>
     </label>
   
@@ -1843,8 +1931,8 @@ https://github.com/alex-shpak/hugo-book
   
 
   
-    <input type="checkbox" id="section-fd2a4e7f9ddea45452efb530b97de696" class="toggle"  />
-    <label for="section-fd2a4e7f9ddea45452efb530b97de696" class="flex justify-between">
+    <input type="checkbox" id="section-7d3ff6f9556f65687de7da5c588a6a45" class="toggle"  />
+    <label for="section-7d3ff6f9556f65687de7da5c588a6a45" class="flex justify-between">
       <a role="button" class="">其它</a>
     </label>
   
@@ -1929,14 +2017,14 @@ https://github.com/alex-shpak/hugo-book
         
   <div class="flex align-center justify-between">
   <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
+    <img src="/svg/menu.svg" class="book-icon" alt="菜单" />
   </label>
 
   <strong>MySQL批量制造数据</strong>
 
   <label for="toc-control">
     
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    <img src="/svg/toc.svg" class="book-icon" alt="目录" />
     
   </label>
 </div>
@@ -1958,74 +2046,74 @@ https://github.com/alex-shpak/hugo-book
       
       
   <article class="markdown book-article"><p>利用<code>mysql</code>的存储过程快速插入大量数据</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#eed;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-mysql" data-lang="mysql"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>DELIMITER<span style="color:#bbb"> </span><span style="color:#a61717;background-color:#e3d2d2">$$</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#bbb"></span><span style="color:#8b008b;font-weight:bold">USE</span><span style="color:#bbb"> </span>`test`<span style="color:#a61717;background-color:#e3d2d2">$$</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span><span style="color:#bbb"></span><span style="color:#8b008b;font-weight:bold">DROP</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">PROCEDURE</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">EXISTS</span><span style="color:#bbb"> </span>`add_user_batch`<span style="color:#a61717;background-color:#e3d2d2">$$</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span><span style="color:#bbb"></span><span style="color:#8b008b;font-weight:bold">CREATE</span><span style="color:#bbb"> </span>DEFINER=`root`@`%`<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">PROCEDURE</span><span style="color:#bbb"> </span>`add_user_batch`(<span style="color:#8b008b;font-weight:bold">IN</span><span style="color:#bbb"> </span>COUNT<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">INT</span>)<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#bbb"></span>BEGIN<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>i<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">INT</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_name<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">VARCHAR</span>(<span style="color:#b452cd">8</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_tag<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">VARCHAR</span>(<span style="color:#b452cd">20</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_age<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">INT</span>(<span style="color:#b452cd">2</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_sql_template<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">VARCHAR</span>(<span style="color:#b452cd">100</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_sql<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">TEXT</span>;<span style="color:#bbb">   
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_tag_mod_val<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">INT</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">DEFAULT</span>(<span style="color:#b452cd">25</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_commit_mod_val<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">INT</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">DEFAULT</span>(<span style="color:#b452cd">100</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span><span style="color:#bbb">    
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_start_time<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">DATETIME</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">DECLARE</span><span style="color:#bbb"> </span>t_end_time<span style="color:#bbb"> </span><span style="color:#00688b;font-weight:bold">DATETIME</span>;<span style="color:#bbb">    
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span><span style="color:#bbb">    
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span><span style="color:#bbb">    </span>TRUNCATE<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">TABLE</span><span style="color:#bbb"> </span>`system_user`;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span><span style="color:#bbb">    
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span><span style="color:#bbb">    </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_start_time=<span style="color:#008b45">NOW</span>();<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span><span style="color:#bbb">    </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql_template<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#cd5555">&#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span><span style="color:#bbb">    </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span>t_sql_template;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span><span style="color:#bbb">    </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>i<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#b452cd">1</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span><span style="color:#bbb">    </span><span style="color:#8b008b;font-weight:bold">WHILE</span><span style="color:#bbb"> </span>i<span style="color:#bbb"> </span>&lt;=<span style="color:#bbb"> </span>COUNT<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span><span style="color:#bbb">        </span>DO<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span><span style="color:#bbb">            </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_age<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#008b45">FLOOR</span>(<span style="color:#b452cd">1</span><span style="color:#bbb"> </span>+<span style="color:#bbb"> </span><span style="color:#008b45">RAND</span>()<span style="color:#bbb"> </span>*<span style="color:#bbb"> </span><span style="color:#b452cd">60</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span><span style="color:#bbb">            </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_name<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">LEFT</span>(<span style="color:#008b45">UUID</span>(),<span style="color:#bbb"> </span><span style="color:#b452cd">8</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span><span style="color:#bbb">            </span><span style="color:#228b22">-- 给tag随机制造空值
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span><span style="color:#228b22"></span><span style="color:#bbb">            </span><span style="color:#8b008b;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">MOD</span>(i,<span style="color:#bbb"> </span>t_tag_mod_val)<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#b452cd">0</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">THEN</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span><span style="color:#bbb">                </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_tag<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#cd5555">&#34;NULL&#34;</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span><span style="color:#bbb">            </span><span style="color:#8b008b;font-weight:bold">ELSE</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span><span style="color:#bbb">                </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_tag<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#008b45">CONCAT</span>(<span style="color:#cd5555">&#34;&#39;&#34;</span>,<span style="color:#8b008b;font-weight:bold">LEFT</span>(<span style="color:#008b45">UUID</span>(),<span style="color:#bbb"> </span><span style="color:#b452cd">8</span>),<span style="color:#cd5555">&#34;&#39;&#34;</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span><span style="color:#bbb">            </span>END<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">IF</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span><span style="color:#bbb"> 
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span><span style="color:#bbb">            </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#008b45">CONCAT</span>(t_sql,<span style="color:#cd5555">&#34;(&#39;&#34;</span>,t_name,<span style="color:#cd5555">&#34;&#39;,&#34;</span>,t_age,<span style="color:#cd5555">&#34;,&#34;</span>,t_tag,<span style="color:#cd5555">&#34;)&#34;</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span><span style="color:#bbb">            
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span><span style="color:#bbb">            </span><span style="color:#8b008b;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">MOD</span>(i,t_commit_mod_val)<span style="color:#bbb"> </span>!=<span style="color:#bbb"> </span><span style="color:#b452cd">0</span><span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">THEN</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span><span style="color:#bbb">              </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#008b45">CONCAT</span>(t_sql,<span style="color:#cd5555">&#34;,&#34;</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span><span style="color:#bbb">            </span><span style="color:#8b008b;font-weight:bold">ELSE</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span><span style="color:#bbb">              </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span><span style="color:#008b45">CONCAT</span>(t_sql,<span style="color:#cd5555">&#34;;&#34;</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span><span style="color:#bbb">                   </span><span style="color:#228b22">-- 只要达到t_commit_mod_val要求的次数，就执行并提交
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45</span><span><span style="color:#228b22"></span><span style="color:#bbb">                   </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>@insert_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span>t_sql;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46</span><span><span style="color:#bbb">                   </span>PREPARE<span style="color:#bbb"> </span>stmt<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">FROM</span><span style="color:#bbb"> </span>@insert_sql;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47</span><span><span style="color:#bbb">                   </span>EXECUTE<span style="color:#bbb"> </span>stmt;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48</span><span><span style="color:#bbb">                   </span>DEALLOCATE<span style="color:#bbb"> </span>PREPARE<span style="color:#bbb"> </span>stmt;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">49</span><span><span style="color:#bbb">                   </span>COMMIT;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">50</span><span><span style="color:#bbb">              </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql=t_sql_template;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">51</span><span><span style="color:#bbb">            </span>END<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">IF</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">52</span><span><span style="color:#bbb">            </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>i<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span>i<span style="color:#bbb"> </span>+<span style="color:#bbb"> </span><span style="color:#b452cd">1</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">53</span><span><span style="color:#bbb">        </span>END<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">WHILE</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">54</span><span><span style="color:#bbb">        
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">55</span><span><span style="color:#bbb">        </span><span style="color:#228b22">-- 不能被t_commit_mod_val整除时，余下的数据处理
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">56</span><span><span style="color:#228b22"></span><span style="color:#bbb">        </span><span style="color:#8b008b;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#008b45">LENGTH</span>(t_sql)<span style="color:#bbb"> </span>&gt;<span style="color:#bbb"> </span><span style="color:#008b45">LENGTH</span>(t_sql_template)<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">THEN</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">57</span><span><span style="color:#bbb">                   </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_sql=<span style="color:#008b45">CONCAT</span>(<span style="color:#008b45">SUBSTRING</span>(t_sql,<span style="color:#b452cd">1</span>,<span style="color:#008b45">LENGTH</span>(t_sql)-<span style="color:#b452cd">1</span>),<span style="color:#cd5555">&#39;;&#39;</span>);<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">58</span><span><span style="color:#bbb">                   </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>@insert_sql<span style="color:#bbb"> </span>=<span style="color:#bbb"> </span>t_sql;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">59</span><span><span style="color:#bbb">                   </span>PREPARE<span style="color:#bbb"> </span>stmt<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">FROM</span><span style="color:#bbb"> </span>@insert_sql;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">60</span><span><span style="color:#bbb">                   </span>EXECUTE<span style="color:#bbb"> </span>stmt;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">61</span><span><span style="color:#bbb">                   </span>DEALLOCATE<span style="color:#bbb"> </span>PREPARE<span style="color:#bbb"> </span>stmt;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">62</span><span><span style="color:#bbb">                   </span>COMMIT;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">63</span><span><span style="color:#bbb">        </span>END<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">IF</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">64</span><span><span style="color:#bbb">        </span><span style="color:#00688b;font-weight:bold">SET</span><span style="color:#bbb"> </span>t_end_time=<span style="color:#008b45">NOW</span>();<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">65</span><span><span style="color:#bbb">        </span><span style="color:#8b008b;font-weight:bold">SELECT</span><span style="color:#bbb"> </span><span style="color:#008b45">CONCAT</span>(<span style="color:#cd5555">&#39;insert data success,time cost &#39;</span>,<span style="color:#008b45">TIMEDIFF</span>(t_end_time,t_start_time))<span style="color:#bbb"> </span><span style="color:#8b008b;font-weight:bold">AS</span><span style="color:#bbb"> </span>finishedTag;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">66</span><span><span style="color:#bbb"></span>END<span style="color:#a61717;background-color:#e3d2d2">$$</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">67</span><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">68</span><span><span style="color:#bbb"></span>DELIMITER<span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-mysql" data-lang="mysql"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="n">DELIMITER</span><span class="w"> </span><span class="err">$$</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="k">USE</span><span class="w"> </span><span class="o">`</span><span class="n">test</span><span class="o">`</span><span class="err">$$</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="k">DROP</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">`</span><span class="n">add_user_batch</span><span class="o">`</span><span class="err">$$</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="n">DEFINER</span><span class="o">=`</span><span class="n">root</span><span class="o">`@`%`</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="o">`</span><span class="n">add_user_batch</span><span class="o">`</span><span class="p">(</span><span class="k">IN</span><span class="w"> </span><span class="n">COUNT</span><span class="w"> </span><span class="kt">INT</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="n">BEGIN</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="kt">INT</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_name</span><span class="w"> </span><span class="kt">VARCHAR</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_tag</span><span class="w"> </span><span class="kt">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_age</span><span class="w"> </span><span class="kt">INT</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_sql_template</span><span class="w"> </span><span class="kt">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_sql</span><span class="w"> </span><span class="kt">TEXT</span><span class="p">;</span><span class="w">   
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_tag_mod_val</span><span class="w"> </span><span class="kt">INT</span><span class="w"> </span><span class="k">DEFAULT</span><span class="p">(</span><span class="mi">25</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_commit_mod_val</span><span class="w"> </span><span class="kt">INT</span><span class="w"> </span><span class="k">DEFAULT</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="w">    
+</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_start_time</span><span class="w"> </span><span class="kt">DATETIME</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">t_end_time</span><span class="w"> </span><span class="kt">DATETIME</span><span class="p">;</span><span class="w">    
+</span></span></span><span class="line"><span class="ln">20</span><span class="cl"><span class="w">    
+</span></span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="w">    </span><span class="n">TRUNCATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">system_user</span><span class="o">`</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">22</span><span class="cl"><span class="w">    
+</span></span></span><span class="line"><span class="ln">23</span><span class="cl"><span class="w">    </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_start_time</span><span class="o">=</span><span class="nf">NOW</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="ln">24</span><span class="cl"><span class="w">    </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql_template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&#34;INSERT INTO `system_user`(NAME, age, tag) VALUES&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="w">    </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_sql_template</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">26</span><span class="cl"><span class="w">    </span><span class="kt">SET</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">27</span><span class="cl"><span class="w">    </span><span class="k">WHILE</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">COUNT</span><span class="w">
+</span></span></span><span class="line"><span class="ln">28</span><span class="cl"><span class="w">        </span><span class="n">DO</span><span class="w">
+</span></span></span><span class="line"><span class="ln">29</span><span class="cl"><span class="w">            </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">FLOOR</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">RAND</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">30</span><span class="cl"><span class="w">            </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">LEFT</span><span class="p">(</span><span class="nf">UUID</span><span class="p">(),</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">31</span><span class="cl"><span class="w">            </span><span class="c1">-- 给tag随机制造空值
+</span></span></span><span class="line"><span class="ln">32</span><span class="cl"><span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="k">MOD</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">t_tag_mod_val</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w">
+</span></span></span><span class="line"><span class="ln">33</span><span class="cl"><span class="w">                </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&#34;NULL&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">34</span><span class="cl"><span class="w">            </span><span class="k">ELSE</span><span class="w">
+</span></span></span><span class="line"><span class="ln">35</span><span class="cl"><span class="w">                </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">CONCAT</span><span class="p">(</span><span class="s2">&#34;&#39;&#34;</span><span class="p">,</span><span class="k">LEFT</span><span class="p">(</span><span class="nf">UUID</span><span class="p">(),</span><span class="w"> </span><span class="mi">8</span><span class="p">),</span><span class="s2">&#34;&#39;&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">36</span><span class="cl"><span class="w">            </span><span class="n">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="w"> 
+</span></span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="w">            </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">CONCAT</span><span class="p">(</span><span class="n">t_sql</span><span class="p">,</span><span class="s2">&#34;(&#39;&#34;</span><span class="p">,</span><span class="n">t_name</span><span class="p">,</span><span class="s2">&#34;&#39;,&#34;</span><span class="p">,</span><span class="n">t_age</span><span class="p">,</span><span class="s2">&#34;,&#34;</span><span class="p">,</span><span class="n">t_tag</span><span class="p">,</span><span class="s2">&#34;)&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">39</span><span class="cl"><span class="w">            
+</span></span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="k">MOD</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">t_commit_mod_val</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w">
+</span></span></span><span class="line"><span class="ln">41</span><span class="cl"><span class="w">              </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">CONCAT</span><span class="p">(</span><span class="n">t_sql</span><span class="p">,</span><span class="s2">&#34;,&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">42</span><span class="cl"><span class="w">            </span><span class="k">ELSE</span><span class="w">
+</span></span></span><span class="line"><span class="ln">43</span><span class="cl"><span class="w">              </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">CONCAT</span><span class="p">(</span><span class="n">t_sql</span><span class="p">,</span><span class="s2">&#34;;&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">44</span><span class="cl"><span class="w">                   </span><span class="c1">-- 只要达到t_commit_mod_val要求的次数，就执行并提交
+</span></span></span><span class="line"><span class="ln">45</span><span class="cl"><span class="w">                   </span><span class="kt">SET</span><span class="w"> </span><span class="o">@</span><span class="n">insert_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_sql</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">46</span><span class="cl"><span class="w">                   </span><span class="n">PREPARE</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="o">@</span><span class="n">insert_sql</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">47</span><span class="cl"><span class="w">                   </span><span class="n">EXECUTE</span><span class="w"> </span><span class="n">stmt</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">48</span><span class="cl"><span class="w">                   </span><span class="n">DEALLOCATE</span><span class="w"> </span><span class="n">PREPARE</span><span class="w"> </span><span class="n">stmt</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">49</span><span class="cl"><span class="w">                   </span><span class="n">COMMIT</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">50</span><span class="cl"><span class="w">              </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="o">=</span><span class="n">t_sql_template</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">51</span><span class="cl"><span class="w">            </span><span class="n">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">52</span><span class="cl"><span class="w">            </span><span class="kt">SET</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">53</span><span class="cl"><span class="w">        </span><span class="n">END</span><span class="w"> </span><span class="k">WHILE</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">54</span><span class="cl"><span class="w">        
+</span></span></span><span class="line"><span class="ln">55</span><span class="cl"><span class="w">        </span><span class="c1">-- 不能被t_commit_mod_val整除时，余下的数据处理
+</span></span></span><span class="line"><span class="ln">56</span><span class="cl"><span class="w">        </span><span class="k">IF</span><span class="w"> </span><span class="nf">LENGTH</span><span class="p">(</span><span class="n">t_sql</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nf">LENGTH</span><span class="p">(</span><span class="n">t_sql_template</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span><span class="w">
+</span></span></span><span class="line"><span class="ln">57</span><span class="cl"><span class="w">                   </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_sql</span><span class="o">=</span><span class="nf">CONCAT</span><span class="p">(</span><span class="nf">SUBSTRING</span><span class="p">(</span><span class="n">t_sql</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="nf">LENGTH</span><span class="p">(</span><span class="n">t_sql</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span><span class="s1">&#39;;&#39;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="ln">58</span><span class="cl"><span class="w">                   </span><span class="kt">SET</span><span class="w"> </span><span class="o">@</span><span class="n">insert_sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_sql</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">59</span><span class="cl"><span class="w">                   </span><span class="n">PREPARE</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="o">@</span><span class="n">insert_sql</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">60</span><span class="cl"><span class="w">                   </span><span class="n">EXECUTE</span><span class="w"> </span><span class="n">stmt</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">61</span><span class="cl"><span class="w">                   </span><span class="n">DEALLOCATE</span><span class="w"> </span><span class="n">PREPARE</span><span class="w"> </span><span class="n">stmt</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">62</span><span class="cl"><span class="w">                   </span><span class="n">COMMIT</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">63</span><span class="cl"><span class="w">        </span><span class="n">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">64</span><span class="cl"><span class="w">        </span><span class="kt">SET</span><span class="w"> </span><span class="n">t_end_time</span><span class="o">=</span><span class="nf">NOW</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="ln">65</span><span class="cl"><span class="w">        </span><span class="k">SELECT</span><span class="w"> </span><span class="nf">CONCAT</span><span class="p">(</span><span class="s1">&#39;insert data success,time cost &#39;</span><span class="p">,</span><span class="nf">TIMEDIFF</span><span class="p">(</span><span class="n">t_end_time</span><span class="p">,</span><span class="n">t_start_time</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">finishedTag</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">66</span><span class="cl"><span class="n">END</span><span class="err">$$</span><span class="w">
+</span></span></span><span class="line"><span class="ln">67</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">68</span><span class="cl"><span class="n">DELIMITER</span><span class="w"> </span><span class="p">;</span><span class="w">
 </span></span></span></code></pre></div></article>
  
       

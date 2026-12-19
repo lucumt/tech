@@ -1,95 +1,99 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>理论 on 个人笔记</title>
-    <link>https://tech.lucumt.info/docs/code/theory/</link>
-    <description>Recent content in 理论 on 个人笔记</description>
-    <generator>Hugo</generator>
-    <language>zh-cn</language>
-    <atom:link href="https://tech.lucumt.info/docs/code/theory/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>不同语言的工作原理</title>
-      <link>https://tech.lucumt.info/docs/code/theory/language-compare/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/language-compare/</guid>
-      <description>How Do C++, Java, Python Work?&#xA;The diagram shows how the compilation and execution work.&#xA;Compiled languages are compiled into machine code by the compiler. The machine code can later be executed directly by the CPU. Examples: C, C++, Go.&#xA;A bytecode language like Java, compiles the source code into bytecode first, then the JVM executes the program. Sometimes JIT (Just-In-Time) compiler compiles the source code into machine code to speed up the execution.</description>
-    </item>
-    <item>
-      <title>并发不是并行</title>
-      <link>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</guid>
-      <description>Things Every Developer Should Know: Concurrency is 𝐍𝐎𝐓 parallelism.&#xA;In system design, it is important to understand the difference between concurrency and parallelism.&#xA;As Rob Pyke(one of the creators of GoLang) stated:“ Concurrency is about 𝐝𝐞𝐚𝐥𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 lots of things at once. Parallelism is about 𝐝𝐨𝐢𝐧𝐠 lots of things at once.&amp;quot; This distinction emphasizes that concurrency is more about the 𝐝𝐞𝐬𝐢𝐠𝐧 of a program, while parallelism is about the 𝐞𝐱𝐞𝐜𝐮𝐭𝐢𝐨𝐧.</description>
-    </item>
-    <item>
-      <title>编写出安全有效的API</title>
-      <link>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</guid>
-      <description>Note that API design is not just URL path design. Most of the time, we need to choose the proper resource names, identifiers, and path patterns. It is equally important to design proper HTTP header fields or to design effective rate-limiting rules within the API gateway.</description>
-    </item>
-    <item>
-      <title>REST API vs GraphQL</title>
-      <link>https://tech.lucumt.info/docs/code/theory/top-9-system-integrations/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/top-9-system-integrations/</guid>
-      <description>REST API Vs. GraphQL When it comes to API design, REST and GraphQL each have their own strengths and weaknesses.&#xA;REST - Uses standard HTTP methods like GET, POST, PUT, DELETE for CRUD operations. - Works well when you need simple, uniform interfaces between separate services/applications. - Caching strategies are straightforward to implement. - The downside is it may require multiple roundtrips to assemble related data from separate endpoints.</description>
-    </item>
-    <item>
-      <title>数据通信的9种架构模式</title>
-      <link>https://tech.lucumt.info/docs/code/theory/rest-api-vs-graphql/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/rest-api-vs-graphql/</guid>
-      <description>Top 9 Architectural Patterns for Data and Communication Flow&#xA;🔹 Peer-to-Peer The Peer-to-Peer pattern involves direct communication between two components without the need for a central coordinator.&#xA;🔹 API Gateway An API Gateway acts as a single entry point for all client requests to the backend services of an application.&#xA;🔹 Pub-Sub The Pub-Sub pattern decouples the producers of messages (publishers) from the consumers of messages (subscribers) through a message broker.</description>
-    </item>
-    <item>
-      <title>软件开发12准则</title>
-      <link>https://tech.lucumt.info/docs/code/theory/12-factor-app/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/12-factor-app/</guid>
-      <description>Have you heard of the 12-Factor App?&#xA;The &amp;ldquo;12 Factor App&amp;rdquo; offers a set of best practices for building modern software applications. Following these 12 principles can help developers and teams in building reliable, scalable, and manageable applications.&#xA;Here&amp;rsquo;s a brief overview of each principle:&#xA;Codebase: Have one place to keep all your code, and manage it using version control like Git.&#xA;Dependencies: List all the things your app needs to work properly, and make sure they&amp;rsquo;re easy to install.</description>
-    </item>
-    <item>
-      <title>10个良好编码准则</title>
-      <link>https://tech.lucumt.info/docs/code/theory/10-good-coding-principle/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/10-good-coding-principle/</guid>
-      <description>Software development requires good system designs and coding standards. We list 10 good coding principles in the diagram below.&#xA;🔹 01 Follow Code Specifications When we write code, it is important to follow the industry&amp;rsquo;s well-established norms, like “PEP 8”, “Google Java Style”, adhering to a set of agreed-upon code specifications ensures that the quality of the code is consistent and readable.&#xA;🔹 02 Documentation and Comments Good code should be clearly documented and commented to explain complex logic and decisions, and comments should explain why a certain approach was taken (“Why”) rather than what exactly is being done (“What”).</description>
-    </item>
-    <item>
-      <title>系统设计的15个核心概念</title>
-      <link>https://tech.lucumt.info/docs/code/theory/15-system-design-core-concepts/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/15-system-design-core-concepts/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>编码/加密/分词</title>
-      <link>https://tech.lucumt.info/docs/code/theory/encoding-vs-encryption-vs-tokenization/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/encoding-vs-encryption-vs-tokenization/</guid>
-      <description>Encoding vs Encryption vs Tokenization. Encoding, encryption, and tokenization are three distinct processes that handle data in different ways for various purposes, including data transmission, security, and compliance. In system designs, we need to select the right approach for handling sensitive information.&#xA;🔹 Encoding Encoding converts data into a different format using a scheme that can be easily reversed. Examples include Base64 encoding, which encodes binary data into ASCII characters, making it easier to transmit data over media that are designed to deal with textual data.</description>
-    </item>
-    <item>
-      <title>如何进行失败重试</title>
-      <link>https://tech.lucumt.info/docs/code/theory/how-we-retry-on-failures/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/how-we-retry-on-failures/</guid>
-      <description>How do we retry on failures?&#xA;In distributed systems and networked applications, retry strategies are crucial for handling transient errors and network instability effectively. The diagram shows 4 common retry strategies.&#xA;🔹 Linear Backoff Linear backoff involves waiting for a progressively increasing fixed interval between retry attempts.&#xA;Advantages: Simple to implement and understand.&#xA;Disadvantages: May not be ideal under high load or in high-concurrency environments as it could lead to resource contention or &amp;ldquo;retry storms&amp;rdquo;.</description>
-    </item>
-    <item>
-      <title>UML类图说明</title>
-      <link>https://tech.lucumt.info/docs/code/theory/uml-class-diagrams/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/uml-class-diagrams/</guid>
-      <description>UML is a standard way to visualize the design of your system and class diagrams are used across the industry.&#xA;They consist of:&#xA;1 - Class Acts as the blueprint that defines the properties and behavior of an object.&#xA;2 - Attributes Attributes in a UML class diagram represent the data fields of the class.&#xA;3 - Methods Methods in a UML class diagram represent the behavior that a class can perform.</description>
-    </item>
-    <item>
-      <title>垃圾回收工作流程</title>
-      <link>https://tech.lucumt.info/docs/code/theory/garbage-collection-101/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://tech.lucumt.info/docs/code/theory/garbage-collection-101/</guid>
-      <description>How does Garbage Collection work? Garbage collection is an automatic memory management feature used in programming languages to reclaim memory no longer used by the program.&#xA;🔹 Java Java provides several garbage collectors, each suited for different use cases:&#xA;\1. Serial Garbage Collector: Best for single-threaded environments or small applications.&#xA;\2. Parallel Garbage Collector: Also known as the &amp;ldquo;Throughput Collector.&amp;rdquo;&#xA;\3. CMS (Concurrent Mark-Sweep) Garbage Collector: Low-latency collector aiming to minimize pause times.</description>
-    </item>
-  </channel>
+	<channel>
+		<title>理论 on 个人笔记</title>
+		<link>https://tech.lucumt.info/docs/code/theory/</link>
+		<description>Recent content in 理论 on 个人笔记</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<atom:link href="https://tech.lucumt.info/docs/code/theory/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>不同语言的工作原理</title>
+				<link>https://tech.lucumt.info/docs/code/theory/language-compare/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/language-compare/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/code-language-compare.gif&#34; alt=&#34;不同编程语言的工作原理&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;How Do C++, Java, Python Work?&lt;/p&gt;&#xA;&lt;p&gt;The diagram shows how the compilation and execution work.&lt;/p&gt;&#xA;&lt;p&gt;Compiled languages are compiled into machine code by the compiler. The machine code can later be executed directly by the CPU. Examples: C, C++, Go.&lt;/p&gt;&#xA;&lt;p&gt;A bytecode language like Java, compiles the source code into bytecode first, then the JVM executes the program. Sometimes JIT (Just-In-Time) compiler compiles the source code into machine code to speed up the execution. Examples: Java, C#&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>并发不是并行</title>
+				<link>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/concurrency-is-not-parallelism/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/concurrency-is-not-parallelism.gif&#34; alt=&#34;不同编程语言的工作原理&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Things Every Developer Should Know: Concurrency is 𝐍𝐎𝐓 parallelism.&lt;/p&gt;&#xA;&lt;p&gt;In system design, it is important to understand the difference between concurrency and parallelism.&lt;/p&gt;&#xA;&lt;p&gt;As Rob Pyke(one of the creators of GoLang) stated:“ Concurrency is about 𝐝𝐞𝐚𝐥𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 lots of things at once. Parallelism is about 𝐝𝐨𝐢𝐧𝐠 lots of things at once.&amp;quot; This distinction emphasizes that concurrency is more about the 𝐝𝐞𝐬𝐢𝐠𝐧 of a program, while parallelism is about the 𝐞𝐱𝐞𝐜𝐮𝐭𝐢𝐨𝐧.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>编写出安全有效的API</title>
+				<link>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/design-effective-and-safe-apis/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/design-effective-and-safe-apis.jfif&#34; alt=&#34;编写出安全有效的API&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Note that API design is not just URL path design. Most of the time, we need to choose the proper resource names, identifiers, and path patterns. It is equally important to design proper HTTP header fields or to design effective rate-limiting rules within the API gateway.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>REST API vs GraphQL</title>
+				<link>https://tech.lucumt.info/docs/code/theory/top-9-system-integrations/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/top-9-system-integrations/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/rest-api-vs-graphql.gif&#34; alt=&#34;REST API与GraphQL的对比&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;REST API Vs. GraphQL&#xA;When it comes to API design, REST and GraphQL each have their own strengths and weaknesses.&lt;/p&gt;&#xA;&lt;p&gt;REST&#xA;- Uses standard HTTP methods like GET, POST, PUT, DELETE for CRUD operations.&#xA;- Works well when you need simple, uniform interfaces between separate services/applications.&#xA;- Caching strategies are straightforward to implement.&#xA;- The downside is it may require multiple roundtrips to assemble related data from separate endpoints.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>数据通信的9种架构模式</title>
+				<link>https://tech.lucumt.info/docs/code/theory/rest-api-vs-graphql/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/rest-api-vs-graphql/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/top-9-system-integrations.gif&#34; alt=&#34;数据通信的9种架构模式&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Top 9 Architectural Patterns for Data and Communication Flow&lt;/p&gt;&#xA;&lt;p&gt;🔹 Peer-to-Peer &lt;br/&gt;&#xA;The Peer-to-Peer pattern involves direct communication between two components without the need for a central coordinator.&lt;/p&gt;&#xA;&lt;p&gt;🔹 API Gateway &lt;br/&gt;&#xA;An API Gateway acts as a single entry point for all client requests to the backend services of an application.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Pub-Sub &lt;br/&gt;&#xA;The Pub-Sub pattern decouples the producers of messages (publishers) from the consumers of messages (subscribers) through a message broker.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>软件开发12准则</title>
+				<link>https://tech.lucumt.info/docs/code/theory/12-factor-app/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/12-factor-app/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/12-factor-app.gif&#34; alt=&#34;软件开发12准则&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Have you heard of the 12-Factor App?&lt;/p&gt;&#xA;&lt;p&gt;The &amp;ldquo;12 Factor App&amp;rdquo; offers a set of best practices for building modern software applications. Following these 12 principles can help developers and teams in building reliable, scalable, and manageable applications.&lt;/p&gt;&#xA;&lt;p&gt;Here&amp;rsquo;s a brief overview of each principle:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Codebase:&#xA;Have one place to keep all your code, and manage it using version control like Git.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Dependencies:&#xA;List all the things your app needs to work properly, and make sure they&amp;rsquo;re easy to install.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Config:&#xA;Keep important settings like database credentials separate from your code, so you can change them without rewriting code.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Backing Services:&#xA;Use other services (like databases or payment processors) as separate components that your app connects to.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Build, Release, Run:&#xA;Make a clear distinction between preparing your app, releasing it, and running it in production.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Processes:&#xA;Design your app so that each part doesn&amp;rsquo;t rely on a specific computer or memory. It&amp;rsquo;s like making LEGO blocks that fit together.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Port Binding:&#xA;Let your app be accessible through a network port, and make sure it doesn&amp;rsquo;t store critical information on a single computer.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Concurrency:&#xA;Make your app able to handle more work by adding more copies of the same thing, like hiring more workers for a busy restaurant.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Disposability:&#xA;Your app should start quickly and shut down gracefully, like turning off a light switch instead of yanking out the power cord.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Dev/Prod Parity:&#xA;Ensure that what you use for developing your app is very similar to what you use in production, to avoid surprises.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Logs:&#xA;Keep a record of what happens in your app so you can understand and fix issues, like a diary for your software.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Admin Processes:&#xA;Run special tasks separately from your app, like doing maintenance work in a workshop instead of on the factory floor.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>10个良好编码准则</title>
+				<link>https://tech.lucumt.info/docs/code/theory/10-good-coding-principle/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/10-good-coding-principle/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/10-good-coding-principle.gif&#34; alt=&#34;10个良好编码规则&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Software development requires good system designs and coding standards. We list 10 good coding principles in the diagram below.&lt;/p&gt;&#xA;&lt;p&gt;🔹 01 Follow Code Specifications&lt;br/&gt;&#xA;When we write code, it is important to follow the industry&amp;rsquo;s well-established norms, like “PEP 8”, “Google Java Style”, adhering to a set of agreed-upon code specifications ensures that the quality of the code is consistent and readable.&lt;/p&gt;&#xA;&lt;p&gt;🔹 02 Documentation and Comments &lt;br/&gt;&#xA;Good code should be clearly documented and commented to explain complex logic and decisions, and comments should explain why a certain approach was taken (“Why”) rather than what exactly is being done (“What”). Documentation and comments should be clear, concise, and continuously updated.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>系统设计的15个核心概念</title>
+				<link>https://tech.lucumt.info/docs/code/theory/15-system-design-core-concepts/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/15-system-design-core-concepts/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/15-system-design-core-concepts.gif&#34; alt=&#34;系统设计的15个核心概念&#34; /&gt;&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>编码/加密/分词</title>
+				<link>https://tech.lucumt.info/docs/code/theory/encoding-vs-encryption-vs-tokenization/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/encoding-vs-encryption-vs-tokenization/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/encoding-vs-encryption-vs-tokenization.gif&#34; alt=&#34;编码/加密/分词&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Encoding vs Encryption vs Tokenization.&#xA;Encoding, encryption, and tokenization are three distinct processes that handle data in different ways for various purposes, including data transmission, security, and compliance.&#xA;In system designs, we need to select the right approach for handling sensitive information.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Encoding&#xA;Encoding converts data into a different format using a scheme that can be easily reversed. Examples include Base64 encoding, which encodes binary data into ASCII characters, making it easier to transmit data over media that are designed to deal with textual data.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>如何进行失败重试</title>
+				<link>https://tech.lucumt.info/docs/code/theory/how-we-retry-on-failures/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/how-we-retry-on-failures/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/how-we-retry-on-failures.gif&#34; alt=&#34;如何进行失败重试&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;How do we retry on failures?&lt;/p&gt;&#xA;&lt;p&gt;In distributed systems and networked applications, retry strategies are crucial for handling transient errors and network instability effectively. The diagram shows 4 common retry strategies.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Linear Backoff&lt;br/&gt;&#xA;Linear backoff involves waiting for a progressively increasing fixed interval between retry attempts.&lt;/p&gt;&#xA;&lt;p&gt;Advantages: Simple to implement and understand.&lt;/p&gt;&#xA;&lt;p&gt;Disadvantages: May not be ideal under high load or in high-concurrency environments as it could lead to resource contention or &amp;ldquo;retry storms&amp;rdquo;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>UML类图说明</title>
+				<link>https://tech.lucumt.info/docs/code/theory/uml-class-diagrams/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/uml-class-diagrams/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/uml-class-diagrams.gif&#34; alt=&#34;uml-class-diagrams&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;UML is a standard way to visualize the design of your system and class diagrams are used across the industry.&lt;/p&gt;&#xA;&lt;p&gt;They consist of:&lt;/p&gt;&#xA;&lt;p&gt;1 - Class&#xA;Acts as the blueprint that defines the properties and behavior of an object.&lt;/p&gt;&#xA;&lt;p&gt;2 - Attributes&#xA;Attributes in a UML class diagram represent the data fields of the class.&lt;/p&gt;&#xA;&lt;p&gt;3 - Methods&#xA;Methods in a UML class diagram represent the behavior that a class can perform.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>垃圾回收工作流程</title>
+				<link>https://tech.lucumt.info/docs/code/theory/garbage-collection-101/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://tech.lucumt.info/docs/code/theory/garbage-collection-101/</guid>
+				<description>&lt;p&gt;&lt;img src=&#34;https://tech.lucumt.info/img/code/theory/garbage-collection-101.gif&#34; alt=&#34;garbage-collection-101&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;How does Garbage Collection work?&#xA;Garbage collection is an automatic memory management feature used in programming languages to reclaim memory no longer used by the program.&lt;/p&gt;&#xA;&lt;p&gt;🔹 Java&#xA;Java provides several garbage collectors, each suited for different use cases:&lt;/p&gt;&#xA;&lt;p&gt;\1. Serial Garbage Collector: Best for single-threaded environments or small applications.&lt;/p&gt;&#xA;&lt;p&gt;\2. Parallel Garbage Collector: Also known as the &amp;ldquo;Throughput Collector.&amp;rdquo;&lt;/p&gt;&#xA;&lt;p&gt;\3. CMS (Concurrent Mark-Sweep) Garbage Collector: Low-latency collector aiming to minimize pause times.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>
