@@ -66,14 +66,15 @@ a {
 // Layout shell
 // --------------------------------------------------
 .container {
-  max-width: $container-max-width;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
+  padding-inline: 100px;
 }
 
 .book-page {
   min-width: $body-min-width;
   flex: 1 1 auto;
-  padding: 1.75rem 1.5rem 2.5rem;
+  padding: 1.75rem 0.75rem 2.5rem;
 }
 
 // --------------------------------------------------
@@ -522,10 +523,24 @@ a {
     scroll-margin-top: 1.5rem;
 
     a.anchor {
-      margin-inline-start: 0.35em;
+      float: left;
+      display: flex;
+      align-items: center;
+      height: 1.35em;
+      margin-inline-start: -1.25rem;
+      padding-inline-end: 0.25rem;
       color: var(--primary);
+      font-size: 1em;
       font-weight: 500;
+      line-height: 1;
       text-decoration: none;
+      transition: opacity 0.15s ease;
+
+      svg {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+      }
     }
   }
 
@@ -670,21 +685,25 @@ a {
     }
   }
 
-  // Tables rendered as rounded, scrollable cards
-  table {
-    display: block;
-    width: fit-content;
+  // Tables rendered as full-width rounded, scrollable cards
+  .table-wrap {
     max-width: 100%;
     margin: 1.35rem 0;
     overflow-x: auto;
     border: 1px solid var(--table-border);
-    border-spacing: 0;
-    border-collapse: separate;
     border-radius: 12px;
     background: var(--surface);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-spacing: 0;
+    border-collapse: separate;
     font-size: 0.93rem;
     line-height: 1.65;
-    -webkit-overflow-scrolling: touch;
 
     tr th,
     tr td {
@@ -970,6 +989,10 @@ ul.pagination {
     background-attachment: scroll;
   }
 
+  .container {
+    padding-inline: 0;
+  }
+
   .book-page {
     padding: 0.75rem 0.75rem 1.5rem;
   }
@@ -1152,7 +1175,7 @@ ul.pagination {
 // Extra breathing room on large screens
 @media screen and (min-width: $container-max-width) {
   .book-page {
-    padding: 2rem 1.75rem 2.75rem;
+    padding: 2rem 0.875rem 2.75rem;
   }
 
   .book-menu .book-menu-content {
