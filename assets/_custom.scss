@@ -1187,6 +1187,323 @@ ul.pagination {
   }
 }
 
+// --------------------------------------------------
+// Game center (content/docs/game)
+// --------------------------------------------------
+.markdown .game-lead {
+  margin: 0.25rem 0 1.15rem;
+  color: var(--muted-strong);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+.markdown .game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.45rem 0 0.75rem;
+}
+
+.markdown .game-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card-gradient);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--image-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.markdown .game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.markdown .game-card-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 5px;
+  background:
+    radial-gradient(80% 80% at 50% 50%, var(--active-bg), transparent 72%),
+    var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown .game-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.markdown .game-card:hover .game-card-media img {
+  transform: scale(1.035);
+}
+
+.game-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.05rem 1.05rem;
+}
+
+.game-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+
+.markdown .game-card-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.markdown .game-card-title a {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.markdown .game-card-title a:hover {
+  color: var(--primary-strong);
+  text-decoration: none;
+}
+
+.game-card-tag {
+  flex: 0 0 auto;
+  padding: 0.14rem 0.55rem;
+  background: var(--active-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.markdown .game-card-desc {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.game-card-url {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.game-card-url-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.markdown .game-card-url a {
+  color: var(--primary);
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.markdown .game-card-url a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.game-card-actions .game-btn {
+  flex: 1 1 0;
+  min-width: 6.5rem;
+  padding-inline: 0.7rem;
+}
+
+// Shared buttons on game pages
+.markdown .game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.3rem;
+  padding: 0 1rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--foreground);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, filter 0.16s ease;
+}
+
+.markdown .game-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--primary);
+  color: var(--primary-strong);
+  text-decoration: none;
+}
+
+.markdown .game-btn-primary {
+  background: linear-gradient(135deg, #2ddaf0 0%, #37e4ea 58%, #42e7ce 100%);
+  border-color: rgba(144, 247, 255, 0.5);
+  box-shadow: 0 10px 30px -14px rgba(45, 218, 240, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: var(--primary-ink);
+}
+
+.markdown .game-btn-primary:hover {
+  background: linear-gradient(135deg, #2ddaf0 0%, #37e4ea 58%, #42e7ce 100%);
+  border-color: rgba(144, 247, 255, 0.5);
+  box-shadow: 0 15px 38px -14px rgba(45, 218, 240, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  color: var(--primary-ink);
+  text-decoration: none;
+  transform: translateY(-1px);
+  filter: saturate(1.08);
+}
+
+// Detail page address banner
+.markdown .game-play {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  margin: 1.2rem 0 1.5rem;
+  padding: 1.05rem 1.2rem;
+  background: linear-gradient(135deg, var(--active-bg), var(--surface-soft) 76%);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 12px;
+}
+
+.game-play-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.game-play-label {
+  color: var(--primary-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+}
+
+.markdown .game-play-url {
+  color: var(--foreground);
+  font-family: $font-mono;
+  font-size: clamp(0.92rem, 1.8vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.markdown .game-play-url:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.game-play-desc {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.markdown p.game-shot img {
+  border-radius: 5px;
+}
+
+.markdown kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  margin: 0 0.08em;
+  padding: 0.1em 0.42em;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--border);
+  color: var(--foreground);
+  font-family: $font-mono;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: 0.05em;
+}
+
+@media screen and (max-width: 48rem) {
+  .markdown .game-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media screen and (max-width: 44rem) {
+  .markdown .game-play {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .game-play .game-btn {
+    width: 100%;
+  }
+
+  .markdown .game-play-url {
+    font-size: 0.94rem;
+  }
+}
+
 // Respect reduced motion preferences
 @media (prefers-reduced-motion: reduce) {
   html {
