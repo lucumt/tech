@@ -20,9 +20,9 @@
       <h1 class="home-title">{{ .Title }}</h1>
       <p class="home-lede">{{ $home.lede }}</p>
       <nav class="home-jump" aria-label="页面导航">
+        <a href="#other">其它 <b>{{ $otherCount }}</b></a>
         <a href="#articles">单个博文 <b>{{ len $home.articles }}</b></a>
         <a href="#sites">个人网站 <b>{{ len $home.sites }}</b></a>
-        <a href="#other">其它 <b>{{ $otherCount }}</b></a>
       </nav>
     </div>
 
@@ -41,6 +41,19 @@
       <code class="home-cmd-code"><span class="home-cmd-prompt">$</span>{{ $home.command }}</code>
     </div>
   </header>
+
+  {{- with $home.other }}
+  <a class="home-other" id="other" href="{{ .url }}" target="_blank" rel="noopener">
+    <span class="home-other-icon" aria-hidden="true">
+      <svg class="home-ico" viewBox="0 0 24 24"><use href="#home-i-heart"/></svg>
+    </span>
+    <span class="home-other-copy">
+      <span class="home-other-label">其它</span>
+      <span class="home-other-text"><strong class="home-other-link">{{ .title }}</strong>，{{ .note }}</span>
+    </span>
+    <svg class="home-ico home-other-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-arrow"/></svg>
+  </a>
+  {{- end }}
 
   <section class="home-section" id="articles" aria-labelledby="home-articles-title">
     <div class="home-section-head">
@@ -93,19 +106,6 @@
       {{- end }}
     </div>
   </section>
-
-  {{- with $home.other }}
-  <a class="home-other" id="other" href="{{ .url }}" target="_blank" rel="noopener">
-    <span class="home-other-icon" aria-hidden="true">
-      <svg class="home-ico" viewBox="0 0 24 24"><use href="#home-i-heart"/></svg>
-    </span>
-    <span class="home-other-copy">
-      <span class="home-other-label">其它</span>
-      <span class="home-other-text"><strong class="home-other-link">{{ .title }}</strong>，{{ .note }}</span>
-    </span>
-    <svg class="home-ico home-other-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-arrow"/></svg>
-  </a>
-  {{- end }}
 </article>
 
 <script>
