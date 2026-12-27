@@ -15,7 +15,7 @@
           <stop class="brand-stop-ink-b" offset="1"/>
         </linearGradient>
       </defs>
-      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="{{ if .IsHome }}5{{ else }}10{{ end }}" fill="url(#brandPlate)" stroke="url(#brandBorder)" stroke-width="1.5"/>
       <path d="M12.5 14.5h15M12.5 20h11.5M12.5 25.5h7" fill="none" stroke="url(#brandInk)" stroke-width="2.4" stroke-linecap="round"/>
       <circle class="brand-dot" cx="27.2" cy="25.5" r="1.9"/>
     </svg>

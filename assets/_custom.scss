@@ -2131,3 +2131,48 @@ ul.pagination {
     transition-duration: 0.01ms !important;
   }
 }
+
+// --------------------------------------------------
+// Home page: unify shared chrome radii to 5px
+// --------------------------------------------------
+body.home-page {
+  .book-search {
+    input,
+    .book-search-spinner {
+      border-radius: 5px;
+    }
+  }
+
+  #book-search-results {
+    border-radius: 5px;
+
+    li {
+      border-radius: 5px;
+    }
+  }
+
+  .book-menu nav ul > li > a,
+  .book-menu nav ul > li > label,
+  .book-menu nav ul > li > label > a {
+    border-radius: 5px;
+  }
+
+  .book-header {
+    border-radius: 5px;
+
+    label,
+    aside {
+      border-radius: 5px;
+    }
+  }
+
+  &:focus-visible,
+  :focus-visible {
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb,
+  ::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+  }
+}
