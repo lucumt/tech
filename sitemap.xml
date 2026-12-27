@@ -66,8 +66,6 @@
   </url><url>
     <loc>https://tech.lucumt.info/docs/game/shooting/</loc>
   </url><url>
-    <loc>https://tech.lucumt.info/</loc>
-  </url><url>
     <loc>https://tech.lucumt.info/docs/cloud/top-6-clould-message-patterns/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/docs/test/9-types-api-testing/</loc>
@@ -265,5 +263,7 @@
     <loc>https://tech.lucumt.info/docs/</loc>
   </url><url>
     <loc>https://tech.lucumt.info/tags/</loc>
+  </url><url>
+    <loc>https://tech.lucumt.info/</loc>
   </url>
 </urlset>
