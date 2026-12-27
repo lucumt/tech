@@ -1,0 +1,150 @@
+{{ define "main" }}
+{{- $home := .Params.home -}}
+{{- $otherCount := 0 -}}
+{{- with $home.other }}{{ $otherCount = 1 }}{{ end -}}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="home-i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.8 5 5.3v12c2.5-.5 5-.2 7 1.3m0-12c2-1.5 4.5-1.8 7-1.3v12c-2.5-.5-5-.2-7 1.3m0-12v12"/></symbol>
+    <symbol id="home-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4.2 9.5h15.6M4.2 14.5h15.6"/><path d="M12 4c2.4 2.2 3.5 4.8 3.5 8s-1.1 5.8-3.5 8c-2.4-2.2-3.5-4.8-3.5-8S9.6 6.2 12 4Z"/></symbol>
+    <symbol id="home-i-arrow" viewBox="0 0 24 24"><path d="M7.5 16.5 16.5 7.5M9 7.5h7.5V15"/></symbol>
+    <symbol id="home-i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-6.8-4.2-6.8-9.7A3.8 3.8 0 0 1 12 7.4a3.8 3.8 0 0 1 6.8 2.4c0 5.5-6.8 9.7-6.8 9.7Z"/></symbol>
+    <symbol id="home-i-terminal" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 16h7"/></symbol>
+    <symbol id="home-i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></symbol>
+    <symbol id="home-i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 6.8"/></symbol>
+  </defs>
+</svg>
+
+<article class="home-board" aria-label="{{ .Title }}">
+  <header class="home-hero">
+    <div class="home-hero-copy">
+      <h1 class="home-title">{{ .Title }}</h1>
+      <p class="home-lede">{{ $home.lede }}</p>
+      <nav class="home-jump" aria-label="页面导航">
+        <a href="#articles">单个博文 <b>{{ len $home.articles }}</b></a>
+        <a href="#sites">个人网站 <b>{{ len $home.sites }}</b></a>
+        <a href="#other">其它 <b>{{ $otherCount }}</b></a>
+      </nav>
+    </div>
+
+    <div class="home-cmd">
+      <div class="home-cmd-head">
+        <span class="home-cmd-label">
+          <svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-terminal"/></svg>
+          本地预览
+        </span>
+        <button type="button" class="home-copy" data-copy="{{ $home.command }}" aria-label="复制本地预览命令">
+          <svg class="home-ico home-copy-copy" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-copy"/></svg>
+          <svg class="home-ico home-copy-done" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-check"/></svg>
+          <span class="home-copy-text" aria-live="polite">复制</span>
+        </button>
+      </div>
+      <code class="home-cmd-code"><span class="home-cmd-prompt">$</span>{{ $home.command }}</code>
+    </div>
+  </header>
+
+  <section class="home-section" id="articles" aria-labelledby="home-articles-title">
+    <div class="home-section-head">
+      <span class="home-section-icon" aria-hidden="true">
+        <svg class="home-ico" viewBox="0 0 24 24"><use href="#home-i-book"/></svg>
+      </span>
+      <h2 id="home-articles-title">单个博文</h2>
+      <span class="home-section-count">{{ len $home.articles }} 篇</span>
+      <span class="home-section-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="home-links">
+      {{- range $home.articles }}
+      <a class="home-link" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="home-link-title">{{ .title }}</span>
+        <svg class="home-ico home-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-arrow"/></svg>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="home-section" id="sites" aria-labelledby="home-sites-title">
+    <div class="home-section-head">
+      <span class="home-section-icon" aria-hidden="true">
+        <svg class="home-ico" viewBox="0 0 24 24"><use href="#home-i-globe"/></svg>
+      </span>
+      <h2 id="home-sites-title">个人网站</h2>
+      <span class="home-section-count">{{ len $home.sites }} 个</span>
+      <span class="home-section-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="home-sites">
+      {{- range $home.sites }}
+      <article class="home-site">
+        <div class="home-site-head">
+          <div class="home-site-names">
+            {{- range $i, $name := .names }}
+            {{- if $i }}<span class="home-site-sep" aria-hidden="true">/</span>{{ end }}
+            <a class="home-site-name" href="{{ $name.url }}" target="_blank" rel="noopener">{{ $name.title }}</a>
+            {{- end }}
+          </div>
+          {{- with .wechat }}
+          <span class="home-wechat" title="微信公众号"><span class="home-wechat-label">公众号</span>{{ . }}</span>
+          {{- end }}
+        </div>
+        {{- with .desc }}
+        <p class="home-site-desc">{{ . | markdownify }}</p>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with $home.other }}
+  <a class="home-other" id="other" href="{{ .url }}" target="_blank" rel="noopener">
+    <span class="home-other-icon" aria-hidden="true">
+      <svg class="home-ico" viewBox="0 0 24 24"><use href="#home-i-heart"/></svg>
+    </span>
+    <span class="home-other-copy">
+      <span class="home-other-label">其它</span>
+      <span class="home-other-text"><strong class="home-other-link">{{ .title }}</strong>，{{ .note }}</span>
+    </span>
+    <svg class="home-ico home-other-go" viewBox="0 0 24 24" aria-hidden="true"><use href="#home-i-arrow"/></svg>
+  </a>
+  {{- end }}
+</article>
+
+<script>
+  (function () {
+    function copyText(text, done) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    }
+
+    function fallback(text, done) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(area);
+      done();
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".home-copy");
+      if (!button) return;
+      copyText(button.getAttribute("data-copy") || "", function () {
+        var text = button.querySelector(".home-copy-text");
+        button.classList.add("is-copied");
+        if (text) text.textContent = "已复制";
+        window.clearTimeout(button._copyTimer);
+        button._copyTimer = window.setTimeout(function () {
+          button.classList.remove("is-copied");
+          if (text) text.textContent = "复制";
+        }, 1600);
+      });
+    });
+  })();
+</script>
+{{ end }}
