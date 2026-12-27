@@ -1610,7 +1610,7 @@ ul.pagination {
     bottom: 0;
     width: 44px;
     height: 3px;
-    border-radius: 3px;
+    border-radius: 5px;
     background: linear-gradient(90deg, var(--primary), var(--accent));
   }
 }
@@ -1667,7 +1667,7 @@ ul.pagination {
   padding: 0.5rem 0.55rem 0.58rem 0.75rem;
   background: var(--code-bg);
   border: 1px solid var(--code-border);
-  border-radius: 10px;
+  border-radius: 5px;
   box-shadow: var(--code-shadow);
 }
 
@@ -1702,7 +1702,7 @@ ul.pagination {
   padding: 0.12rem 0.45rem;
   background: transparent;
   border: 1px solid var(--code-border);
-  border-radius: 6px;
+  border-radius: 5px;
   color: var(--muted-strong);
   font: inherit;
   font-size: 0.7rem;
@@ -1790,7 +1790,7 @@ ul.pagination {
   height: 1.62rem;
   background: var(--active-bg);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 5px;
   color: var(--primary);
 
   .home-ico {
@@ -1804,7 +1804,7 @@ ul.pagination {
   padding: 0.06rem 0.45rem;
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 5px;
   color: var(--muted);
   font-family: $font-mono;
   font-size: 0.68rem;
@@ -1826,7 +1826,7 @@ ul.pagination {
   padding: 0.42rem;
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
 }
 
 .home-link {
@@ -1836,7 +1836,7 @@ ul.pagination {
   gap: 0.5rem;
   min-width: 0;
   padding: 0.42rem 0.5rem 0.42rem 0.62rem;
-  border-radius: 7px;
+  border-radius: 5px;
   color: var(--foreground);
   font-size: 0.9rem;
   font-weight: 500;
@@ -1883,7 +1883,7 @@ ul.pagination {
   padding: 0.66rem 0.78rem 0.72rem;
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 5px;
   transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 
   &:hover {
@@ -1940,7 +1940,7 @@ ul.pagination {
   padding: 0.05rem 0.4rem;
   background: var(--success-bg);
   border: 1px solid var(--success-border);
-  border-radius: 6px;
+  border-radius: 5px;
   color: var(--accent);
   font-size: 0.69rem;
   font-weight: 600;
@@ -1967,7 +1967,7 @@ ul.pagination {
     padding: 0.03em 0.3em;
     background: var(--inline-code-bg);
     border: 1px solid var(--inline-code-border);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--inline-code-text);
     font-family: $font-mono;
     font-size: 0.84em;
@@ -1985,7 +1985,7 @@ ul.pagination {
   background: linear-gradient(135deg, var(--active-bg), var(--surface-soft) 72%);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--primary);
-  border-radius: 9px;
+  border-radius: 5px;
   color: var(--foreground);
   text-decoration: none;
   scroll-margin-top: 1.5rem;
@@ -2013,7 +2013,7 @@ ul.pagination {
   height: 1.78rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--accent);
 
   .home-ico {
