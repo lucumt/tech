@@ -16,7 +16,16 @@ weight: 1
   <a class="game-btn game-btn-primary" href="https://shooting.lucumt.info" target="_blank" rel="noopener">开始游戏 ↗</a>
 </div>
 
-<p class="game-shot"><img src="/img/game/shooting-day.jpg" alt="逐光 · RIFT RUNNER 游戏画面"></p>
+<div class="game-shots">
+  <figure>
+    <img src="/img/game/shooting-day.jpg" alt="逐光 · RIFT RUNNER 白天模式游戏画面">
+    <figcaption>白天模式</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/game/shooting-night.jpg" alt="逐光 · RIFT RUNNER 黑夜模式游戏画面">
+    <figcaption>黑夜模式</figcaption>
+  </figure>
+</div>
 
 ## 操作说明
 

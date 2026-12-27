@@ -1458,8 +1458,33 @@ ul.pagination {
   margin-top: 1.4rem;
 }
 
-.markdown p.game-shot img {
+.markdown .game-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.35rem 0;
+}
+
+.markdown .game-shots figure {
+  margin: 0;
+}
+
+.markdown .game-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--border);
   border-radius: 5px;
+  box-shadow: var(--image-shadow);
+}
+
+.markdown .game-shots figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .markdown kbd {
@@ -1501,6 +1526,10 @@ ul.pagination {
 
   .markdown .game-play-url {
     font-size: 0.94rem;
+  }
+
+  .markdown .game-shots {
+    grid-template-columns: 1fr;
   }
 }
 

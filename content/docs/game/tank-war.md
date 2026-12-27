@@ -16,7 +16,16 @@ weight: 3
   <a class="game-btn game-btn-primary" href="https://tank.lucumt.info" target="_blank" rel="noopener">开始游戏 ↗</a>
 </div>
 
-<p class="game-shot"><img src="/img/game/tank-war.jpg" alt="坦克大战 · 装甲突击游戏画面"></p>
+<div class="game-shots">
+  <figure>
+    <img src="/img/game/tank-war-day.jpg" alt="坦克大战 · 装甲突击白天模式游戏画面">
+    <figcaption>白天模式</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/game/tank-war-night.jpg" alt="坦克大战 · 装甲突击黑夜模式游戏画面">
+    <figcaption>黑夜模式</figcaption>
+  </figure>
+</div>
 
 ## 操作说明
 

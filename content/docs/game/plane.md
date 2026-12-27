@@ -16,7 +16,16 @@ weight: 4
   <a class="game-btn game-btn-primary" href="https://plane.lucumt.info" target="_blank" rel="noopener">开始游戏 ↗</a>
 </div>
 
-<p class="game-shot"><img src="/img/game/plane-menu.jpg" alt="苍穹铸翼 · SKYFORGE 主菜单与机库设计"></p>
+<div class="game-shots">
+  <figure>
+    <img src="/img/game/plane.jpg" alt="苍穹铸翼 · SKYFORGE 白天模式空战画面">
+    <figcaption>白天模式</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/game/plane-night.jpg" alt="苍穹铸翼 · SKYFORGE 黑夜模式空战画面">
+    <figcaption>黑夜模式</figcaption>
+  </figure>
+</div>
 
 ## 操作说明
 

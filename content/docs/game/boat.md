@@ -16,7 +16,16 @@ weight: 5
   <a class="game-btn game-btn-primary" href="https://boat.lucumt.info" target="_blank" rel="noopener">开始游戏 ↗</a>
 </div>
 
-<p class="game-shot"><img src="/img/game/boat-day.jpg" alt="逐浪 · TIDEBREAKER 游戏画面"></p>
+<div class="game-shots">
+  <figure>
+    <img src="/img/game/boat-day.jpg" alt="逐浪 · TIDEBREAKER 白天模式游戏画面">
+    <figcaption>白天模式</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/game/boat-night.jpg" alt="逐浪 · TIDEBREAKER 黑夜模式游戏画面">
+    <figcaption>黑夜模式</figcaption>
+  </figure>
+</div>
 
 ## 操作说明
 

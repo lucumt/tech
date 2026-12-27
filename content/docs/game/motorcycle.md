@@ -16,7 +16,16 @@ weight: 2
   <a class="game-btn game-btn-primary" href="https://motorcycle.lucumt.info" target="_blank" rel="noopener">开始游戏 ↗</a>
 </div>
 
-<p class="game-shot"><img src="/img/game/motorcycle-day.jpg" alt="苍岭天路 · 山道摩托骑行游戏画面"></p>
+<div class="game-shots">
+  <figure>
+    <img src="/img/game/motorcycle-day.jpg" alt="苍岭天路 · 山道摩托骑行白天模式游戏画面">
+    <figcaption>白天模式</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/game/motorcycle-night.jpg" alt="苍岭天路 · 山道摩托骑行黑夜模式游戏画面">
+    <figcaption>黑夜模式</figcaption>
+  </figure>
+</div>
 
 ## 操作说明
 
